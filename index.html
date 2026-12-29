@@ -415,7 +415,7 @@ function chipRow(items,act,cur,label,pre){return '<div class="chips" role="group
 function screenToday(){
   var w=WORDS.filter(function(x){return x[0]===S.word;})[0],qv=quoteVerse(),ok=S.line.trim().length>=2;
   var c0='<section class="cs c0" aria-label="오늘 나에게 하시는 말씀">'+
-    '<div class="kick-row"><span class="kicker">'+TODAY+' · 약 5분</span><button class="kicker soft kbtn" data-a="demo" data-k="demo">예시로 채워 보기</button></div>'+
+    '<div class="kick-row"><span class="kicker">'+TODAY+' · 약 5분</span></div>'+
     '<div class="grow"><p class="cover-lead" style="margin-top:0">오늘 나에게 하시는 말씀</p>'+
     '<div class="cover-verses">'+PASSAGE.verses.map(function(v){return '<p><sup>'+v.n+'</sup>'+esc(v.t)+'</p>';}).join('')+'</div>'+
     '<p class="cover-ref">'+PASSAGE.ref+' · '+PASSAGE.ver+'</p>'+
