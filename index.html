@@ -323,6 +323,16 @@ h1,h2,p{margin:0}
 .c0 .kick-row{justify-content:center}
 .c0 .kicker{background:none;padding:6px 0;font-size:14px}
 .mseg{align-self:center}
+.nm-in{width:100%;max-width:260px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:15px;text-align:center;background:#fff;color:var(--ink)}
+.nm-in::placeholder{color:var(--mute);font-size:14px}
+.tool-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.pbtn{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.pbtn.ghost{background:none;color:var(--sub);font-weight:500}
+.card[data-bg]{--cf:#fff;--ch:#FFF1B8}
+.card[data-bg]::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.18) 35%,rgba(0,0,0,.62))}
+.card[data-bg] .card-in{position:relative;z-index:1}
+.card[data-bg] .c-quote,.card[data-bg] .c-line{text-shadow:0 1px 6px rgba(0,0,0,.35)}
+@media(max-height:680px){.nm-in,.pbtn,.switch{min-height:36px}.card-tools{gap:4px;margin-top:10px}}
 </style>
 </head>
 <body>
@@ -528,7 +538,8 @@ var ENC=[
 ];
 function encToday(){return ENCT;}
 var _d=new Date(),TODAY=(_d.getMonth()+1)+'월 '+_d.getDate()+'일 '+'일월화수목금토'.charAt(_d.getDay())+'요일';
-var ME='하은',STREAK=5;
+var STREAK=5;
+function cardDay(){var n=new Date();return (n.getMonth()+1)+'월 '+n.getDate()+'일';}
 var BOOKS=[['창세기','창',50],['출애굽기','출',40],['레위기','레',27],['민수기','민',36],['신명기','신',34],['여호수아','수',24],['사사기','삿',21],['룻기','룻',4],['사무엘상','삼상',31],['사무엘하','삼하',24],['열왕기상','왕상',22],['열왕기하','왕하',25],['역대상','대상',29],['역대하','대하',36],['에스라','스',10],['느헤미야','느',13],['에스더','에',10],['욥기','욥',42],['시편','시',150],['잠언','잠',31],['전도서','전',12],['아가','아',8],['이사야','사',66],['예레미야','렘',52],['예레미야애가','애',5],['에스겔','겔',48],['다니엘','단',12],['호세아','호',14],['요엘','욜',3],['아모스','암',9],['오바댜','옵',1],['요나','욘',4],['미가','미',7],['나훔','나',3],['하박국','합',3],['스바냐','습',3],['학개','학',2],['스가랴','슥',14],['말라기','말',4],
 ['마태복음','마',28],['마가복음','막',16],['누가복음','눅',24],['요한복음','요',21],['사도행전','행',28],['로마서','롬',16],['고린도전서','고전',16],['고린도후서','고후',13],['갈라디아서','갈',6],['에베소서','엡',6],['빌립보서','빌',4],['골로새서','골',4],['데살로니가전서','살전',5],['데살로니가후서','살후',3],['디모데전서','딤전',6],['디모데후서','딤후',4],['디도서','딛',3],['빌레몬서','몬',1],['히브리서','히',13],['야고보서','약',5],['베드로전서','벧전',5],['베드로후서','벧후',3],['요한일서','요일',5],['요한이서','요이',1],['요한삼서','요삼',1],['유다서','유',1],['요한계시록','계',22]];
 var OT_N=39,CH=[],TOTAL=0;
@@ -555,7 +566,7 @@ var KRV=null;
 function krv(){if(!KRV){KRV=JSON.parse(document.getElementById('krv').textContent);}return KRV;}
 function fmtV(a){a=a.slice().sort(function(x,y){return x-y;});var out=[],i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]===a[j]+1){j++;}out.push(j>i?a[i]+'-'+a[j]:''+a[i]);i=j+1;}return out.join(',');}
 var SHORT=(_d.getMonth()+1)+'/'+_d.getDate();
-var S0=function(){return {tab:'today',idx:0,word:null,feel:null,hl:null,own:'',line:'',tpl:'day',dayOv:null,week:{0:true},showName:true,posted:false,sheet:null,read:{},plan:null,mode:'qt',rd:null,bk:49,chp:3,sel:[],pick:null,pickT:'nt',saved:[],
+var S0=function(){return {tab:'today',idx:0,word:null,feel:null,hl:null,own:'',line:'',tpl:'day',dayOv:null,week:{0:true},showName:true,name:'',bg:null,posted:false,sheet:null,read:{},plan:null,mode:'qt',rd:null,bk:49,chp:3,sel:[],pick:null,pickT:'nt',saved:[],
   leader:{note:'이번 주는 빌립보서 4장을 한 단락씩 함께 읽어요. 못 읽은 날은 괜찮아요. 오늘부터 이어 읽으면 돼요.',qObs:'눈에 띄는 단어를 하나 골라 보세요',qFeel:'이 말씀을 읽는 지금, 내 마음은?',qApply:'오늘 한 가지만 해 본다면?'}};};
 var S=S0();
 var root=document.getElementById('app');
@@ -585,7 +596,8 @@ function ownHtml(){
   return esc(t);
 }
 function cardHtml(o){
-  return '<div class="cardbox"><div class="card" data-t="'+o.tpl+'" style="'+dayVars(o.dk===undefined?dayIdx():o.dk)+'"><div class="card-in">'+
+  var bg=o.bg?' data-bg="1"':'',bst=o.bg?';background-image:url('+o.bg+');background-size:cover;background-position:center':'';
+  return '<div class="cardbox"><div class="card" data-t="'+o.tpl+'"'+bg+' style="'+dayVars(o.dk===undefined?dayIdx():o.dk)+bst+'"><div class="card-in">'+
     '<div class="c-top"><span>오늘한줄</span><span>'+esc(o.day)+'</span></div>'+
     '<p class="c-quote">'+o.q+'</p><p class="c-ref">'+esc(o.ref)+'</p>'+
     (o.line?'<p class="c-line">'+esc(o.line)+'</p>':'')+(o.name?'<p class="c-name">'+esc(o.name)+'</p>':'')+
@@ -593,9 +605,8 @@ function cardHtml(o){
 }
 function todayCard(){
   var v=quoteVerse(),own=isOwn();
-  return {dk:(S.posted&&S.postDay!==undefined)?S.postDay:dayIdx(),tpl:S.tpl,q:own?ownHtml():quoteHtml(v),ref:refN(own?rangeOf():v.n)+' · '+PASSAGE.ver,line:S.line||'여기에 오늘의 한 줄이 들어가요',name:S.showName?'— '+ME:'',day:(STREAK+1)+'일째'};
+  return {dk:(S.posted&&S.postDay!==undefined)?S.postDay:dayIdx(),tpl:S.tpl,q:own?ownHtml():quoteHtml(v),ref:refN(own?rangeOf():v.n)+' · '+PASSAGE.ver,line:S.line||'여기에 오늘의 한 줄이 들어가요',name:(S.showName&&(S.name||'').trim())?'— '+S.name.trim():'',day:cardDay(),bg:S.bg||''};
 }
-var SEED={dk:0,tpl:'paper',q:esc('주 안에서 항상 기뻐하라 내가 다시 말하노니 기뻐하라'),ref:'빌립보서 4:4 · '+PASSAGE.ver,line:'기뻐할 이유 말고 기뻐할 분을 보라는 말 같다.',name:'— '+ME,day:STREAK+'일째'};
 function prayerHtml(){
   var fp=(S.feel&&RES.indexOf(S.feel)>=0&&S.feel!==MORE)?' 오늘 저는 <b>'+esc(S.feel)+'</b>로 다짐합니다.':'';
   if(PASSAGE.gen){return '하나님, 오늘 읽은 '+esc(PASSAGE.ref)+' 말씀에서 마음에 남은 단어는 <mark>'+esc(S.word||'말씀')+'</mark>입니다.'+fp+' 이 말씀이 오늘 하루 제 마음과 생각과 발걸음에 머물게 해 주세요. 아멘.';}
@@ -637,7 +648,7 @@ function coverBody(gate){
     '<div class="cover-verses'+cl+'">'+PASSAGE.verses.map(function(v){return '<p><sup>'+v.n+'</sup>'+esc(v.t)+'</p>';}).join('')+'</div>'+
     '<p class="cover-ref">'+PASSAGE.ref+' · '+PASSAGE.ver+'</p>'+
     (S.mode==='read'?'<button class="link-btn quietb" data-a="rdreset" data-k="rdreset" style="margin-top:6px">다른 구절 고르기</button>':'')+
-    (S.posted?'<p class="done-tag"><i class="ti ti-check" aria-hidden="true"></i>오늘 묵상 완료 · '+(STREAK+1)+'일째</p>':'')+'</div>';
+    (S.posted?'<p class="done-tag"><i class="ti ti-check" aria-hidden="true"></i>오늘 묵상 완료</p>':'')+'</div>';
 }
 function screenToday(){
   var w=WORDS.filter(function(x){return x[0]===S.word;})[0],qv=quoteVerse(),ok=S.line.trim().length>=2;
@@ -673,7 +684,9 @@ function screenToday(){
     '<div class="grow"><div class="card-wrap">'+cardHtml(todayCard())+'</div>'+
     '<div class="card-tools">'+
     '<div class="swatches" role="group" aria-label="카드 색">'+TEMPLATES.map(function(t){return '<button class="sw" data-a="tpl" data-v="'+t[0]+'" data-k="t-'+t[0]+'" aria-label="'+t[2]+'" aria-pressed="'+(S.tpl===t[0])+'"><span style="background:'+t[1]+'"></span></button>';}).join('')+'</div>'+
-    '<button class="switch" role="switch" data-a="name" data-k="name" aria-checked="'+S.showName+'"><span class="track"></span>이름 넣기</button></div></div>'+
+    '<div class="tool-row"><button class="pbtn" data-a="pickbg" data-k="pickbg"><i class="ti ti-photo" aria-hidden="true"></i>'+(S.bg?'사진 바꾸기':'내 사진 넣기')+'</button>'+(S.bg?'<button class="pbtn ghost" data-a="clearbg" data-k="clearbg">사진 빼기</button>':'')+
+    '<button class="switch" role="switch" data-a="name" data-k="name" aria-checked="'+S.showName+'"><span class="track"></span>이름 넣기</button></div><input id="bgfile" type="file" accept="image/*" hidden>'+
+    (S.showName?'<input id="nm" class="nm-in" type="text" maxlength="12" autocomplete="off" placeholder="이름이나 별명을 적어 보세요" aria-label="카드에 넣을 이름" value="'+esc(S.name||'')+'">':'')+'</div></div>'+
     '<div class="s-foot" style="padding:6px 0 0">'+(S.posted?
       '<button class="btn" data-a="tab" data-v="cards" data-k="main"><i class="ti ti-photo" aria-hidden="true"></i>내 카드 보기</button>':
       '<button class="btn" data-a="post" data-k="main"'+(ok?'':' disabled')+'><i class="ti ti-bookmark" aria-hidden="true"></i>카드에 저장</button>'+
@@ -776,7 +789,7 @@ function screenCards(){
     '<button class="gcard" data-a="gotoToday" data-k="c-empty"><div class="empty" style="aspect-ratio:9/16;justify-content:center;align-items:center;text-align:center">오늘의 카드는 묵상을 마치면 만들어져요</div><span class="meta">오늘 읽으러 가기</span></button>';
   return '<main class="view scroller"><header class="page-h"><h1>내 말씀카드</h1><p>한 줄 묵상이 카드로 모여요</p></header>'+weekStrip()+'<div class="grid2">'+today+
     S.saved.map(function(c,i){return '<button class="gcard" data-a="viewcard" data-v="u'+i+'" data-k="c-u'+i+'">'+cardHtml(c)+'<span class="meta">'+esc(c.ref)+'</span></button>';}).join('')+
-    '<button class="gcard" data-a="viewcard" data-v="seed" data-k="c-seed">'+cardHtml(SEED)+'<span class="meta">월 · 빌 4:4<span class="tag-s">샘플</span></span></button></div></main>';
+    '</div>'+(S.saved.length||S.posted?'':'<p class="note-s" style="text-align:center;margin-top:18px">묵상을 마치고 저장하면 카드가 여기에 모여요</p>')+'</main>';
 }
 function tabsHtml(){
   return '<nav class="tabs" aria-label="주 메뉴">'+TABS.map(function(t){
@@ -788,14 +801,15 @@ function sheetHtml(){
   var inner='';
   if(S.sheet==='share'){
     inner='<h2>말씀카드 공유</h2><div class="sheet-list">'+
-      [['ti-brand-instagram','인스타그램 스토리'],['ti-message-circle','카카오톡'],['ti-download','이미지로 저장'],['ti-link','링크 복사']].map(function(x){return '<button class="sheet-item" data-a="fake" data-k="sh-'+x[1]+'"><i class="ti '+x[0]+'" aria-hidden="true"></i>'+x[1]+'</button>';}).join('')+
-      '</div><p class="note-s">시연 화면이라 실제로 전송되지 않아요.</p><button class="btn" data-a="closeSheet" data-k="close">닫기</button>';
+      '<button class="sheet-item" data-a="saveimg" data-k="sh-img"><i class="ti ti-download" aria-hidden="true"></i>이미지로 저장 · 공유</button>'+
+      [['ti-brand-instagram','인스타그램 스토리'],['ti-message-circle','카카오톡'],['ti-link','링크 복사']].map(function(x){return '<button class="sheet-item" data-a="fake" data-k="sh-'+x[1]+'"><i class="ti '+x[0]+'" aria-hidden="true"></i>'+x[1]+'</button>';}).join('')+
+      '</div><p class="note-s">‘이미지로 저장 · 공유’는 실제로 동작해요. 저장한 이미지를 인스타그램이나 카카오톡에 올려 주세요. 나머지 버튼은 아직 시연이에요.</p><button class="btn" data-a="closeSheet" data-k="close">닫기</button>';
   }else if(S.sheet==='reset'){
     inner='<h2>통독을 처음부터 다시 시작할까요?</h2><p class="note-s" style="margin:0 0 14px">지금까지 읽은 <b>'+readTotal()+'장</b>의 기록이 모두 지워지고, 창세기 1장부터 다시 시작해요. 지운 기록은 되돌릴 수 없어요.</p>'+
       '<button class="btn" data-a="planreset" data-k="planreset">지우고 처음부터 다시 시작</button><button class="btn quiet" data-a="closeSheet" data-k="close">취소</button>';
   }else{
-    var isSeed=S.sheet==='card:seed',um=/^card:u(\d+)$/.exec(S.sheet),uc=um?S.saved[+um[1]]:null;
-    inner='<h2>'+(isSeed?'월요일 카드':uc?'성경에서 만든 카드':'오늘의 카드')+'</h2><div class="card-wrap">'+cardHtml(isSeed?SEED:uc?uc:todayCard())+'</div><button class="btn" data-a="closeSheet" data-k="close">닫기</button>';
+    var um=/^card:u(\d+)$/.exec(S.sheet),uc=um?S.saved[+um[1]]:null;
+    inner='<h2>'+(uc?'성경에서 만든 카드':'오늘의 카드')+'</h2><div class="card-wrap">'+cardHtml(uc?uc:todayCard())+'</div><button class="btn" data-a="closeSheet" data-k="close">닫기</button>';
   }
   return '<div class="scrim" data-a="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="알림창">'+inner+'</div>';
 }
@@ -842,8 +856,82 @@ function copyText(){
   try{navigator.clipboard.writeText(t).then(function(){toast('문구를 복사했어요');},function(){toast('복사하지 못했어요. 직접 선택해 복사해 주세요');});}
   catch(e){toast('복사하지 못했어요. 직접 선택해 복사해 주세요');}
 }
+
+function resizePhoto(file,cb){
+  var url=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){
+    var W=720,H=1280,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+    var r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;
+    x.drawImage(im,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(url);
+    var out='';try{out=cv.toDataURL('image/jpeg',0.8);}catch(e){}
+    cb(out);
+  };
+  im.onerror=function(){URL.revokeObjectURL(url);cb('');};
+  im.src=url;
+}
+function saveCardImage(){
+  var o=todayCard(),el=root.querySelector('.c4 .card');
+  if(!el){toast('카드 화면에서 저장해 주세요');return;}
+  var W=1080,H=1920,u=W/100,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+  var cs=getComputedStyle(el),fg=cs.color,ch=fg,le=el.querySelector('.c-line');if(le){ch=getComputedStyle(le).color;}
+  var mk=el.querySelector('mark'),markBg=mk?getComputedStyle(mk).backgroundColor:'#FFE9A8';
+  var serif='"Gowun Batang","Noto Serif KR",serif',hand='"Nanum Pen Script","Gowun Dodum",cursive',sans='Pretendard,"Noto Sans KR",sans-serif';
+  var fonts=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('40px "Gowun Batang"'),document.fonts.load('40px "Nanum Pen Script"')]).catch(function(){}):Promise.resolve();
+  var imgP=new Promise(function(res){if(!o.bg){res(null);return;}var im=new Image();im.onload=function(){res(im);};im.onerror=function(){res(null);};im.src=o.bg;});
+  Promise.all([fonts,imgP]).then(function(r){
+    var im=r[1];
+    x.fillStyle=cs.backgroundColor;x.fillRect(0,0,W,H);
+    if(im){var k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+      var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.28)');g.addColorStop(.35,'rgba(0,0,0,.18)');g.addColorStop(1,'rgba(0,0,0,.62)');x.fillStyle=g;x.fillRect(0,0,W,H);}
+    var pad=8*u,maxW=W-2*pad;
+    // top row
+    x.textBaseline='alphabetic';x.fillStyle=fg;x.globalAlpha=.85;x.font='600 '+(3.6*u)+'px '+sans;
+    x.textAlign='left';x.fillText('오늘한줄',pad,pad+3.6*u);x.textAlign='right';x.fillText(o.day,W-pad,pad+3.6*u);x.globalAlpha=1;x.textAlign='left';
+    // quote tokens
+    var tmp=document.createElement('div');tmp.innerHTML=o.q;var toks=[];
+    tmp.childNodes.forEach(function(n){var isM=n.nodeName==='MARK',t=n.textContent;t.split(/(\s+)/).forEach(function(p){if(p===''){return;}toks.push({t:p,m:isM});});});
+    var qs=6.4*u;x.font=qs+'px '+serif;
+    var lines=[[]],lw=0;
+    toks.forEach(function(tk){
+      if(/^\s+$/.test(tk.t)){if(tk.t.indexOf('\n')>=0){lines.push([]);lw=0;}else if(lines[lines.length-1].length){lines[lines.length-1].push({t:' ',m:false,sp:true});lw+=x.measureText(' ').width;}return;}
+      var wd=x.measureText(tk.t).width;
+      if(lw+wd>maxW&&lines[lines.length-1].length){lines.push([]);lw=0;}
+      lines[lines.length-1].push(tk);lw+=wd;
+    });
+    var qlh=qs*1.7,qh=lines.length*qlh;
+    // other blocks
+    var rs=3.6*u,ref=o.ref;
+    var ls=8.8*u,llh=ls*1.25,ltxt=o.line||'',llines=[];
+    if(ltxt){x.font=ls+'px '+hand;var cur='';ltxt.split(' ').forEach(function(wd){var tt=cur?cur+' '+wd:wd;if(x.measureText(tt).width>maxW&&cur){llines.push(cur);cur=wd;}else{cur=tt;}});if(cur){llines.push(cur);}}
+    var total=qh+3*u+rs*1.4+(ltxt?6*u+0.4*u+5*u+llines.length*llh:0)+(o.name?5*u+rs*1.4:0);
+    var y=H-7*u-total;
+    x.font=qs+'px '+serif;
+    lines.forEach(function(ln){
+      var cx=pad,base=y+qlh*0.72;
+      ln.forEach(function(tk){var w=x.measureText(tk.t).width;if(tk.m){x.fillStyle=markBg;x.fillRect(cx-.12*qs,base-qs*0.95,w+.24*qs,qs*1.25);x.fillStyle='#2B2420';}else{x.fillStyle=fg;}x.fillText(tk.t,cx,base);cx+=w;});
+      y+=qlh;
+    });
+    y+=3*u;x.fillStyle=fg;x.globalAlpha=.8;x.font=rs+'px '+sans;x.fillText(ref,pad,y+rs);x.globalAlpha=1;y+=rs*1.4;
+    if(ltxt){y+=6*u;x.fillStyle=fg;x.globalAlpha=.35;x.fillRect(pad,y,maxW,.4*u);x.globalAlpha=1;y+=.4*u+5*u;
+      x.font=ls+'px '+hand;x.fillStyle=ch;llines.forEach(function(ln){x.fillText(ln,pad,y+ls*0.9);y+=llh;});}
+    if(o.name){y+=5*u;x.fillStyle=fg;x.globalAlpha=.85;x.font=rs+'px '+sans;x.fillText(o.name,pad,y+rs);x.globalAlpha=1;}
+    cv.toBlob(function(b){
+      if(!b){toast('이미지를 만들지 못했어요');return;}
+      var f=null;try{f=new File([b],'오늘한줄-카드.png',{type:'image/png'});}catch(e){}
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){navigator.share({files:[f]}).catch(function(){});return;}
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='오늘한줄-카드.png';document.body.appendChild(a);a.click();a.remove();toast('이미지를 저장했어요');
+    },'image/png');
+  });
+}
 function act(a,d){
-  if(a==='tab'){S.tab=d.v;S.sheet=null;render();}
+  if(a==='tab'){
+    if(d.v==='today'){
+      var onToday=S.tab==='today'&&root.querySelector('.feed');
+      S.sheet=null;
+      if(onToday){S.idx=0;render();goCard(0,true);}
+      else{S.tab='today';S.idx=0;render();}
+    }else{S.tab=d.v;S.sheet=null;render();}
+  }
   else if(a==='goto'){goCard(+d.v,true);}
   else if(a==='gotoToday'){S.tab='today';S.idx=0;render();}
   else if(a==='word'){S.word=d.v;render();}
@@ -852,6 +940,9 @@ function act(a,d){
   else if(a==='sug'){S.line=SUGS[+d.v];render();}
   else if(a==='tpl'){S.tpl=d.v;render();}
   else if(a==='name'){S.showName=!S.showName;render();}
+  else if(a==='pickbg'){var fi=document.getElementById('bgfile');if(fi){fi.click();}}
+  else if(a==='clearbg'){S.bg=null;render();toast('사진을 뺐어요');}
+  else if(a==='saveimg'){S.sheet=null;render();saveCardImage();}
   else if(a==='post'){S.posted=true;S.postDay=dayIdx();S.week[dayIdx()]=true;render();toast('카드에 저장했어요');}
   else if(a==='share'){S.sheet='share';render();}
   else if(a==='viewcard'){S.sheet='card:'+d.v;render();}
@@ -890,6 +981,13 @@ root.addEventListener('click',function(e){
   if(b.classList.contains('scrim')&&e.target!==b){return;}
   act(b.dataset.a,b.dataset);
 });
+root.addEventListener('change',function(e){
+  var t=e.target;
+  if(t&&t.id==='bgfile'&&t.files&&t.files[0]){
+    var f=t.files[0];
+    resizePhoto(f,function(u){if(!u){toast('사진을 불러오지 못했어요. 다른 사진으로 해 보세요');return;}S.bg=u;render();toast('사진을 넣었어요');});
+  }
+});
 root.addEventListener('input',function(e){
   var t=e.target;
   if(t.id==='line'){
@@ -905,6 +1003,10 @@ root.addEventListener('input',function(e){
     var cq=root.querySelector('.c4 .c-quote');if(cq){cq.innerHTML=isOwn()?ownHtml():quoteHtml(quoteVerse());}
     var cr=root.querySelector('.c4 .c-ref');if(cr){cr.textContent=refN(isOwn()?rangeOf():quoteVerse().n)+' · '+PASSAGE.ver;}
     snap();
+  }else if(t.id==='nm'){
+    S.name=t.value;
+    var cw=root.querySelector('.c4 .card-wrap');if(cw){cw.innerHTML=cardHtml(todayCard());}
+    snap();
   }else if(t.dataset&&t.dataset.f){S.leader[t.dataset.f]=t.value;snap();}
 });
 root.addEventListener('scroll',function(e){
@@ -918,7 +1020,7 @@ function start(d){
   if(d&&typeof d==='object'&&d.tab){
     S=Object.assign(S0(),d);S.sheet=null;S.pick=null;S.sel=[];S.dayOv=null;
     if(!('plan' in d)){S.read={};S.plan=null;}
-    if(d.day!==TODAY){S.posted=false;S.word=null;S.feel=null;S.hl=null;S.own='';S.line='';S.idx=0;S.tab='today';S.rd=null;}
+    if(d.day!==TODAY){S.posted=false;S.word=null;S.feel=null;S.hl=null;S.own='';S.line='';S.idx=0;S.tab='today';S.rd=null;S.bg=null;}
   }
   S.day=TODAY;render();
 }
