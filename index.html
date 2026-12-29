@@ -346,7 +346,15 @@ var BOOKS=[['창세기','창',50],['출애굽기','출',40],['레위기','레',2
 var OT_N=39,CH=[],TOTAL=0;
 BOOKS.forEach(function(b,bi){for(var c=1;c<=b[2];c++){CH.push([bi,c]);}});
 TOTAL=CH.length;
-var PLAN_DAY=21,PLAN_DAYS=365;
+var PLAN_DAYS=365;
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function planDay(){
+  if(!S.plan||!S.plan.start){return 0;}
+  var a=S.plan.start.split('-'),st=new Date(+a[0],+a[1]-1,+a[2]),n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var k=Math.round((t0-st)/86400000)+1;
+  return Math.max(1,Math.min(PLAN_DAYS,k));
+}
+function planStartLabel(){var a=S.plan.start.split('-');return (+a[1])+'월 '+(+a[2])+'일';}
 function dayStart(d){return Math.floor((d-1)*TOTAL/PLAN_DAYS);}
 function chLabel(i){var x=CH[i];return BOOKS[x[0]][1]+' '+x[1];}
 function rangeLabel(a,b){
@@ -354,17 +362,12 @@ function rangeLabel(a,b){
   if(A[0]===B[0]){return BOOKS[A[0]][0]+' '+A[1]+(A[1]===B[1]?'':'–'+B[1])+'장';}
   return BOOKS[A[0]][0]+' '+A[1]+'장 – '+BOOKS[B[0]][0]+' '+B[1]+'장';
 }
-function sampleRead(){
-  var m={},skip={10:1,11:1,12:1,25:1,26:1,40:1};
-  for(var i=0;i<dayStart(PLAN_DAY);i++){if(!skip[i]){m[i]=true;}}
-  return m;
-}
 var BOFF=[];(function(){var o=0;BOOKS.forEach(function(b){BOFF.push(o);o+=b[2];});})();
 var KRV=null;
 function krv(){if(!KRV){KRV=JSON.parse(document.getElementById('krv').textContent);}return KRV;}
 function fmtV(a){a=a.slice().sort(function(x,y){return x-y;});var out=[],i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]===a[j]+1){j++;}out.push(j>i?a[i]+'-'+a[j]:''+a[i]);i=j+1;}return out.join(',');}
 var SHORT=(_d.getMonth()+1)+'/'+_d.getDate();
-var S0=function(){return {tab:'today',idx:0,word:null,feel:null,hl:null,own:'',line:'',tpl:'day',dayOv:null,week:{0:true},showName:true,posted:false,sheet:null,read:sampleRead(),bk:49,chp:3,sel:[],pick:null,pickT:'nt',saved:[],
+var S0=function(){return {tab:'today',idx:0,word:null,feel:null,hl:null,own:'',line:'',tpl:'day',dayOv:null,week:{0:true},showName:true,posted:false,sheet:null,read:{},plan:null,bk:49,chp:3,sel:[],pick:null,pickT:'nt',saved:[],
   leader:{note:'이번 주는 빌립보서 4장을 한 단락씩 함께 읽어요. 못 읽은 날은 괜찮아요. 오늘부터 이어 읽으면 돼요.',qObs:'눈에 띄는 단어를 하나 골라 보세요',qFeel:'이 말씀을 읽는 지금, 내 마음은?',qApply:'오늘 한 가지만 해 본다면?'}};};
 var S=S0();
 var root=document.getElementById('app');
@@ -415,7 +418,7 @@ function chipRow(items,act,cur,label,pre){return '<div class="chips" role="group
 function screenToday(){
   var w=WORDS.filter(function(x){return x[0]===S.word;})[0],qv=quoteVerse(),ok=S.line.trim().length>=2;
   var c0='<section class="cs c0" aria-label="오늘 나에게 하시는 말씀">'+
-    '<div class="kick-row"><span class="kicker">'+TODAY+' · 약 5분</span></div>'+
+    '<div class="kick-row"><span class="kicker">'+TODAY+' · 하루 5분 말씀 앞에</span></div>'+
     '<div class="grow"><p class="cover-lead" style="margin-top:0">오늘 나에게 하시는 말씀</p>'+
     '<div class="cover-verses">'+PASSAGE.verses.map(function(v){return '<p><sup>'+v.n+'</sup>'+esc(v.t)+'</p>';}).join('')+'</div>'+
     '<p class="cover-ref">'+PASSAGE.ref+' · '+PASSAGE.ver+'</p>'+
@@ -460,8 +463,18 @@ function screenToday(){
 
 function isRead(i){return !!S.read[i];}
 function readTotal(){var n=0;for(var i=0;i<TOTAL;i++){if(isRead(i)){n++;}}return n;}
+function readStart(){
+  return '<main class="view scroller"><header class="page-h"><h1>통독</h1><p>연 1독 · '+TOTAL.toLocaleString('ko-KR')+'장 · 하루 3~4장</p></header><div class="stack">'+
+    '<section class="pcard"><h2>성경 1독, 오늘부터 시작해 볼까요?</h2>'+
+    '<p class="note-s" style="margin:0 0 6px">창세기 1장부터 계시록까지 365일 동안 하루 3~4장씩 읽어요. 첫날 분량은 창세기 1–3장이에요.</p>'+
+    '<p class="note-s" style="margin:0 0 14px">못 읽은 날이 있어도 괜찮아요. 밀린 분량은 비난 없이 모아 두고, 읽을 때마다 체크하면 돼요.</p>'+
+    '<button class="btn" data-a="planstart" data-k="planstart"><i class="ti ti-player-play" aria-hidden="true"></i>오늘부터 시작하기</button></section>'+
+    '<p class="note-s" style="padding:0 6px 8px">통독으로 성경 전체를 넓게 읽고, 오늘 탭에서는 한 단락을 깊이 읽어요.</p></div></main>';
+}
 function screenRead(){
-  var done=readTotal(),s0=dayStart(PLAN_DAY),e0=dayStart(PLAN_DAY+1)-1,pct=Math.round(done/TOTAL*100);
+  if(!S.plan){return readStart();}
+  var PLAN_DAY=planDay();
+  var done=readTotal(),s0=dayStart(PLAN_DAY),e0=dayStart(PLAN_DAY+1)-1,pctN=done/TOTAL*100,pct=pctN>=10||pctN===0?Math.round(pctN):Math.round(pctN*10)/10;
   var daysLeft=PLAN_DAYS-PLAN_DAY+1,per=((TOTAL-done)/daysLeft).toFixed(1);
   var todayIdx=[],allToday=true;
   for(var i=s0;i<=e0;i++){todayIdx.push(i);if(!isRead(i)){allToday=false;}}
@@ -478,9 +491,9 @@ function screenRead(){
   });
   var otT=CH.filter(function(x){return x[0]<OT_N;}).length,ntT=TOTAL-otT;
   return '<main class="view scroller"><header class="page-h"><h1>통독</h1><p>연 1독 · '+TOTAL.toLocaleString('ko-KR')+'장 · 하루 3~4장</p></header><div class="stack">'+
-    '<section class="pcard"><h2>내 통독 진행 <span class="tag-s">샘플</span></h2><p class="big-n">'+pct+'%<small>'+done+' / '+TOTAL.toLocaleString('ko-KR')+'장</small></p>'+
-    '<div class="meter" role="img" aria-label="전체의 '+pct+'퍼센트"><span style="width:'+pct+'%"></span></div>'+
-    '<p class="meta">12월 9일 시작 · '+PLAN_DAY+'일째 / '+PLAN_DAYS+'일</p>'+
+    '<section class="pcard"><h2>내 통독 진행</h2><p class="big-n">'+pct+'%<small>'+done+' / '+TOTAL.toLocaleString('ko-KR')+'장</small></p>'+
+    '<div class="meter" role="img" aria-label="전체의 '+pct+'퍼센트"><span style="width:'+pctN+'%"></span></div>'+
+    '<p class="meta">'+planStartLabel()+' 시작 · '+PLAN_DAY+'일째 / '+PLAN_DAYS+'일</p>'+
     '<p class="note-s">남은 분량을 남은 날로 다시 나누면 하루 '+per+'장이에요.</p></section>'+
     '<section class="pcard"><h2>오늘 분량 · '+PLAN_DAY+'일째</h2><p class="plan-range">'+rangeLabel(s0,e0)+'</p><div class="chips" role="group" aria-label="오늘 읽을 장">'+chips+'</div>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="link-btn" data-a="openchap" data-v="'+s0+'" data-k="openchap"><i class="ti ti-book" aria-hidden="true"></i>성경에서 읽기</button>'+
@@ -492,6 +505,8 @@ function screenRead(){
     '<div class="legend"><span><i class="lg"></i>안 읽음</span><span><i class="lg part"></i>읽는 중</span><span><i class="lg full"></i>다 읽음</span></div>'+
     '<div class="two"><div><p class="meta">구약 '+otDone+' / '+otT+'장</p><div class="meter"><span style="width:'+Math.round(otDone/otT*100)+'%"></span></div></div>'+
     '<div><p class="meta">신약 '+ntDone+' / '+ntT+'장</p><div class="meter"><span style="width:'+Math.round(ntDone/ntT*100)+'%"></span></div></div></div></section>'+
+    '<section class="pcard"><h2>처음부터 다시 시작</h2><p class="note-s" style="margin:0 0 10px">새로 시작하고 싶을 때 쓰세요. 읽은 기록이 지워지고 창세기 1장부터 다시 시작해요.</p>'+
+    '<button class="link-btn" data-a="planask" data-k="planask"><i class="ti ti-rotate-2" aria-hidden="true"></i>통독 기록 지우고 다시 시작</button></section>'+
     '<p class="note-s" style="padding:0 6px 8px">통독으로 성경 전체를 넓게 읽고, 오늘 탭에서는 한 단락을 깊이 읽어요.</p></div></main>';
 }
 function selText(){
@@ -552,6 +567,9 @@ function sheetHtml(){
     inner='<h2>말씀카드 공유</h2><div class="sheet-list">'+
       [['ti-brand-instagram','인스타그램 스토리'],['ti-message-circle','카카오톡'],['ti-download','이미지로 저장'],['ti-link','링크 복사']].map(function(x){return '<button class="sheet-item" data-a="fake" data-k="sh-'+x[1]+'"><i class="ti '+x[0]+'" aria-hidden="true"></i>'+x[1]+'</button>';}).join('')+
       '</div><p class="note-s">시연 화면이라 실제로 전송되지 않아요.</p><button class="btn" data-a="closeSheet" data-k="close">닫기</button>';
+  }else if(S.sheet==='reset'){
+    inner='<h2>통독을 처음부터 다시 시작할까요?</h2><p class="note-s" style="margin:0 0 14px">지금까지 읽은 <b>'+readTotal()+'장</b>의 기록이 모두 지워지고, 창세기 1장부터 다시 시작해요. 지운 기록은 되돌릴 수 없어요.</p>'+
+      '<button class="btn" data-a="planreset" data-k="planreset">지우고 처음부터 다시 시작</button><button class="btn quiet" data-a="closeSheet" data-k="close">취소</button>';
   }else{
     var isSeed=S.sheet==='card:seed',um=/^card:u(\d+)$/.exec(S.sheet),uc=um?S.saved[+um[1]]:null;
     inner='<h2>'+(isSeed?'월요일 카드':uc?'성경에서 만든 카드':'오늘의 카드')+'</h2><div class="card-wrap">'+cardHtml(isSeed?SEED:uc?uc:todayCard())+'</div><button class="btn" data-a="closeSheet" data-k="close">닫기</button>';
@@ -630,8 +648,11 @@ function act(a,d){
   else if(a==='pickch'){S.bk=S.pick.bk;S.chp=+d.v;S.pick=null;S.sel=[];render();}
   else if(a==='readmark'){var gi=BOFF[S.bk]+S.chp;if(S.read[gi]){delete S.read[gi];}else{S.read[gi]=true;}render();}
   else if(a==='openchap'){var g2=+d.v;S.bk=CH[g2][0];S.chp=CH[g2][1]-1;S.sel=[];S.pick=null;S.tab='bible';render();}
+  else if(a==='planstart'){S.plan={start:ymd(new Date())};render();}
+  else if(a==='planask'){S.sheet='reset';render();}
+  else if(a==='planreset'){S.read={};S.plan=null;S.sheet=null;render();toast('통독 기록을 지웠어요. 새로 시작할 수 있어요');}
   else if(a==='chap'){if(S.read[d.v]){delete S.read[d.v];}else{S.read[d.v]=true;}render();}
-  else if(a==='readall'){var s0=dayStart(PLAN_DAY),e0=dayStart(PLAN_DAY+1)-1,all=true,i;for(i=s0;i<=e0;i++){if(!S.read[i]){all=false;}}for(i=s0;i<=e0;i++){if(all){delete S.read[i];}else{S.read[i]=true;}}render();}
+  else if(a==='readall'){var pd=planDay(),s0=dayStart(pd),e0=dayStart(pd+1)-1,all=true,i;for(i=s0;i<=e0;i++){if(!S.read[i]){all=false;}}for(i=s0;i<=e0;i++){if(all){delete S.read[i];}else{S.read[i]=true;}}render();}
   else if(a==='day'){S.dayOv=(+d.v===REAL_DAY)?null:+d.v;render();}
   else if(a==='demo'){S.word='기도';S.feel='불안해요';S.hl=6;S.line='걱정이 올라오면 일단 기도부터. 오늘은 자기 전에 한 가지만 말씀드려 보기.';render();goCard(4,true);}
 }
@@ -668,7 +689,8 @@ function loadSaved(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):
 function start(d){
   if(d&&typeof d==='object'&&d.tab){
     S=Object.assign(S0(),d);S.sheet=null;S.pick=null;S.sel=[];S.dayOv=null;
-    if(d.day!==TODAY){S.posted=false;S.word=null;S.feel=null;S.hl=null;S.line='';S.idx=0;S.tab='today';}
+    if(!('plan' in d)){S.read={};S.plan=null;}
+    if(d.day!==TODAY){S.posted=false;S.word=null;S.feel=null;S.hl=null;S.own='';S.line='';S.idx=0;S.tab='today';}
   }
   S.day=TODAY;render();
 }
