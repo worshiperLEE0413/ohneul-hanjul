@@ -394,6 +394,17 @@ h1,h2,p{margin:0}
 .mk-v{display:block;font-family:var(--serif);font-size:calc(16px*var(--z,1));line-height:1.6;margin-top:3px}
 .mk-n{display:block;font-size:calc(15px*var(--z,1));line-height:1.55;margin-top:5px;padding:8px 12px;border-radius:12px;background:var(--cobalt-soft);white-space:pre-line}
 #toast{width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;border-radius:22px;word-break:keep-all;text-align:center}
+/* 북마크한 절: 형광펜이 계속 남는다. 지금 고른 절은 꽉 찬 색 + 밑줄로 구분 */
+.rv.marked .t{background:linear-gradient(transparent 30%,var(--mark) 30%,var(--mark) 92%,transparent 92%)}
+.rv.marked[aria-pressed="true"] .t,.rv[aria-pressed="true"] .t{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 0/100% 100%;text-decoration:underline;text-decoration-color:var(--cobalt);text-decoration-thickness:2px;text-underline-offset:5px}
+.vmemo{display:block;width:100%;text-align:left;margin:4px 0 12px;padding:10px 14px;border-radius:4px 16px 16px 16px;border-left:3px solid var(--cobalt);background:var(--cobalt-soft);font-size:calc(15px*var(--z,1));line-height:1.55;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink)}
+.vmemo small{display:block;font-size:calc(13px*var(--z,1));font-weight:600;color:var(--cobalt)}
+/* 메모 창은 위에서 열려 자판에 가리지 않는다 */
+.sheet.top{top:0;bottom:auto;border-radius:0 0 24px 24px;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:16px}
+.memo-q{font-family:var(--serif);font-size:calc(16px*var(--z,1));line-height:1.6;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--mark);word-break:keep-all;max-height:5em;overflow-y:auto}
+.memo-ta{display:block;width:100%;height:132px;resize:none;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;font-family:inherit;font-size:calc(17px*var(--z,1));line-height:1.55;color:var(--ink)}
+.mk-n b{color:var(--cobalt);font-weight:600}
+.abar span,.abar button{font-size:calc(14px*min(var(--z,1),1.12))}.phone[data-fs="1"] .abar button,.phone[data-fs="2"] .abar button{padding:0 10px}.phone[data-fs="1"] .abar,.phone[data-fs="2"] .abar{gap:5px}
 </style>
 </head>
 <body>
@@ -922,7 +933,7 @@ var BOFF=[];(function(){var o=0;BOOKS.forEach(function(b){BOFF.push(o);o+=b[2];}
 var KRV=null;
 function krv(){if(!KRV){KRV=JSON.parse(document.getElementById('krv').textContent);}return KRV;}
 function fmtV(a){a=a.slice().sort(function(x,y){return x-y;});var out=[],i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]===a[j]+1){j++;}out.push(j>i?a[i]+'-'+a[j]:''+a[i]);i=j+1;}return out.join(',');}
-var S0=function(){return {tab:'today',idx:0,word:null,feel:null,hl:null,own:'',line:'',tpl:'day',dayOv:null,log:{},showName:true,name:'',bg:null,posted:false,sheet:null,read:{},plan:null,mode:'qt',rd:null,bk:49,chp:3,sel:[],pick:null,pickT:'nt',saved:[],bm:{},notes:{},cards:[],cref:null,fs:0,bkAt:'',
+var S0=function(){return {tab:'today',idx:0,word:null,feel:null,hl:null,own:'',line:'',tpl:'day',dayOv:null,log:{},showName:true,name:'',bg:null,posted:false,sheet:null,read:{},plan:null,mode:'qt',rd:null,bk:49,chp:3,sel:[],pick:null,pickT:'nt',saved:[],bm:{},vm:{},notes:{},cards:[],cref:null,fs:0,bkAt:'',
   leader:{note:'이번 주는 빌립보서 4장을 한 단락씩 함께 읽어요. 못 읽은 날은 괜찮아요. 오늘부터 이어 읽으면 돼요.',qObs:'눈에 띄는 단어를 하나 골라 보세요',qFeel:'이 말씀을 읽는 지금, 내 마음은?',qApply:'오늘 한 가지만 해 본다면?'}};};
 var S=S0();
 var root=document.getElementById('app');
@@ -1163,42 +1174,60 @@ function pickHtml(){
   }
   return '<main class="view bibwrap">'+h+'<div class="scroller bbody">'+body+'</div></main>';
 }
-// ---- 북마크(절)와 기록(장)
+// ---- 북마크(절)와 메모(절), 기록(장)
+var MEMO=null; // {k:키, vs:[절]} 지금 쓰는 메모
+function memosOf(b,c){return Object.keys(S.vm).filter(function(k){return k.indexOf(b+':'+c+':')===0;}).sort(function(x,y){return +x.split(':')[2]-+y.split(':')[2];});}
+function memoFor(b,c,vs){return memosOf(b,c).filter(function(k){return S.vm[k].vs.some(function(n){return vs.indexOf(n)>=0;});})[0]||null;}
+function openMemo(vs){
+  var k=memoFor(S.bk,S.chp,vs),all=vs.slice();
+  if(k){S.vm[k].vs.forEach(function(n){if(all.indexOf(n)<0){all.push(n);}});}
+  all.sort(function(x,y){return x-y;});MEMO={k:k||S.bk+':'+S.chp+':'+all[0],vs:all};S.sheet='memo';
+}
+function unmark(vs){
+  vs.forEach(function(n){
+    delete S.bm[S.bk+':'+S.chp+':'+n];
+    memosOf(S.bk,S.chp).forEach(function(k){var m=S.vm[k],j=m.vs.indexOf(n);if(j>=0){m.vs.splice(j,1);if(!m.vs.length){delete S.vm[k];}}});
+  });
+}
+// 이 절들을 풀면 메모가 통째로 사라지는가
+function losesMemo(vs){return memosOf(S.bk,S.chp).some(function(k){return S.vm[k].vs.every(function(n){return vs.indexOf(n)>=0;});});}
 var markN=5;
 function selMarked(){return S.sel.length>0&&S.sel.every(function(n){return S.bm[S.bk+':'+S.chp+':'+n];});}
 function markList(){
   var g={},k;
-  function at(b,c){var id=b+':'+c;return g[id]||(g[id]={b:+b,c:+c,vs:[],x:'',t:0});}
+  function at(b,c){var id=b+':'+c;return g[id]||(g[id]={b:+b,c:+c,vs:[],x:'',m:[],t:0});}
   for(k in S.bm){var a=k.split(':'),o=at(a[0],a[1]);o.vs.push(+a[2]);o.t=Math.max(o.t,S.bm[k]);}
+  for(k in S.vm){var w=k.split(':'),u=at(w[0],w[1]);u.m.push(S.vm[k]);u.t=Math.max(u.t,S.vm[k].t);}
   for(k in S.notes){var p=k.split(':'),q=at(p[0],p[1]);q.x=S.notes[k].x;q.t=Math.max(q.t,S.notes[k].t);}
   return Object.keys(g).map(function(id){g[id].vs.sort(function(x,y){return x-y;});return g[id];}).sort(function(x,y){return y.t-x.t;});
 }
 function cutText(t,n){return t.length>n?t.slice(0,n)+'…':t;}
 function marksHtml(){
-  var L=markList(),nb=Object.keys(S.bm).length,nn=Object.keys(S.notes).length;
-  return '<section class="pcard marks"><h2>북마크와 기록'+(L.length?' <small class="meta">북마크 '+nb+' · 기록 '+nn+'</small>':'')+'</h2>'+
+  var L=markList(),nb=Object.keys(S.bm).length,nn=Object.keys(S.notes).length+Object.keys(S.vm).length;
+  return '<section class="pcard marks"><h2>북마크와 기록'+(L.length?' <small class="meta">북마크 '+nb+' · 메모와 기록 '+nn+'</small>':'')+'</h2>'+
     (L.length?L.slice(0,markN).map(function(o){
       var d=new Date(o.t);
       return '<button class="mk" data-a="openmark" data-v="'+BOFF_I(o.b,o.c)+'" data-k="mk'+o.b+'-'+o.c+'"><span class="mk-r"><span>'+BOOKS[o.b][0]+' '+(o.c+1)+(o.vs.length?':'+fmtV(o.vs):'장')+'</span><span>'+(d.getMonth()+1)+'월 '+d.getDate()+'일</span></span>'+
-        (o.vs.length?'<span class="mk-v">'+esc(cutText(o.vs.map(function(n){return krv()[o.b][o.c][n-1];}).join(' '),90))+'</span>':'')+(o.x?'<span class="mk-n">'+esc(cutText(o.x.trim(),120))+'</span>':'')+'</button>';
+        (o.vs.length?'<span class="mk-v">'+esc(cutText(o.vs.map(function(n){return krv()[o.b][o.c][n-1];}).join(' '),90))+'</span>':'')+o.m.sort(function(x,y){return x.vs[0]-y.vs[0];}).map(function(m){return '<span class="mk-n"><b>'+fmtV(m.vs)+'절</b> '+esc(cutText(m.x.trim(),120))+'</span>';}).join('')+(o.x?'<span class="mk-n">'+esc(cutText(o.x.trim(),120))+'</span>':'')+'</button>';
     }).join('')+(L.length>markN?'<button class="btn quiet" data-a="moremarks" data-k="moremarks">더 보기 ('+(L.length-markN)+')</button>':''):
-    '<p class="note-s" style="margin:0">성경을 읽다가 절을 누르면 북마크할 수 있고, 장 맨 아래에 기록을 남길 수 있어요. 남긴 것은 여기에 모여요.</p>')+'</section>';
+    '<p class="note-s" style="margin:0">성경을 읽다가 절을 누르면 북마크하고 내 생각을 메모할 수 있어요. 남긴 것은 여기에 모여요.</p>')+'</section>';
 }
 function BOFF_I(b,c){return BOFF[b]+c;}
 function screenBible(){
   if(S.pick){return pickHtml();}
-  var b=S.bk,c=S.chp,vs=krv()[b][c],gi=BOFF[b]+c,done=isRead(gi);
-  var verses=vs.map(function(t,i){var n=i+1;return '<button class="rv" data-a="vsel" data-v="'+n+'" data-k="rv'+n+'" aria-pressed="'+(S.sel.indexOf(n)>=0)+'"><sup>'+n+'</sup><span class="t">'+esc(t)+'</span>'+(S.bm[b+':'+c+':'+n]?'<i class="ti ti-bookmark-filled bm" aria-hidden="true"></i><span class="sr-only"> 북마크</span>':'')+'</button>';}).join('');
+  var b=S.bk,c=S.chp,vs=krv()[b][c],gi=BOFF[b]+c,done=isRead(gi),memoAt={};
+  memosOf(b,c).forEach(function(k){var m=S.vm[k],last=Math.max.apply(null,m.vs);memoAt[last]=(memoAt[last]||'')+'<button class="vmemo" data-a="memo" data-v="'+k+'" data-k="mm'+k+'"><small>'+fmtV(m.vs)+'절 메모</small>'+esc(m.x.trim())+'</button>';});
+  var verses=vs.map(function(t,i){var n=i+1;return '<button class="rv'+(S.bm[b+':'+c+':'+n]?' marked':'')+'" data-a="vsel" data-v="'+n+'" data-k="rv'+n+'" aria-pressed="'+(S.sel.indexOf(n)>=0)+'"><sup>'+n+'</sup><span class="t">'+esc(t)+'</span>'+(S.bm[b+':'+c+':'+n]?'<i class="ti ti-bookmark-filled bm" aria-hidden="true"></i><span class="sr-only"> 북마크</span>':'')+'</button>'+(memoAt[n]||'');}).join('');
   var note=S.notes[b+':'+c];
   var head='<div class="bhead"><button class="icon-btn" data-a="chstep" data-v="-1" data-k="cprev" aria-label="이전 장"'+(gi===0?' disabled':'')+'><span class="glyph" aria-hidden="true">‹</span></button>'+
     '<button class="title" data-a="pickopen" data-k="popen">'+BOOKS[b][0]+' '+(c+1)+'장 <span aria-hidden="true">▾</span></button><button class="fsbtn" data-a="fsopen" data-k="fsopen" aria-label="글자 크기 바꾸기">가</button>'+
     '<button class="icon-btn" data-a="chstep" data-v="1" data-k="cnext" aria-label="다음 장"'+(gi===TOTAL-1?' disabled':'')+'><span class="glyph" aria-hidden="true">›</span></button></div>';
   var foot='<div class="bfoot"><button class="link-btn'+(done?' on':'')+'" data-a="readmark" data-k="rmark" aria-pressed="'+done+'"><i class="ti ti-'+(done?'check':'circle')+'" aria-hidden="true"></i>'+(done?'통독에 읽음 표시됨':'이 장을 읽었어요')+'</button>'+
     '<div class="chnote"><label for="chnote">'+BOOKS[b][0]+' '+(c+1)+'장을 읽고 남기는 기록</label><textarea id="chnote" rows="4" maxlength="500" placeholder="마음에 남은 것, 궁금한 것, 기도 제목을 적어 보세요">'+esc(note?note.x:'')+'</textarea><p class="note-s">쓰는 대로 저장되고, 통독 탭에서 모아 볼 수 있어요.</p></div>'+
-    '<p class="note-s">절을 누르면 북마크하거나 복사하고, 말씀카드로 만들 수 있어요.</p>'+
+    '<p class="note-s">절을 누르면 북마크하고 메모하거나, 복사하고 말씀카드로 만들 수 있어요.</p>'+
     '<p class="note-s">개역한글(1961) · 공개 도메인 본문이에요. 비공식 데이터라 정식 출시 전에 대한성서공회 본문과 대조해야 해요.</p></div>';
   var abar='';
-  if(S.sel.length){abar='<div class="abar" role="region" aria-label="선택한 절"><span>'+S.sel.length+'절</span><button data-a="vmark" data-k="vmark">'+(selMarked()?'북마크 해제':'북마크')+'</button><button data-a="vcopy" data-k="vcopy">복사</button><button data-a="vcard" data-k="vcard">카드</button><button class="ghost" data-a="vclear" data-k="vclear" aria-label="선택 해제"><span aria-hidden="true">✕</span></button></div>';}
+  if(S.sel.length){abar='<div class="abar" role="region" aria-label="선택한 절"><span>'+S.sel.length+'절</span>'+(selMarked()?'<button data-a="vmemo" data-k="vmemo">메모</button><button data-a="vmark" data-k="vmark">해제</button>':'<button data-a="vmark" data-k="vmark">북마크</button>')+'<button data-a="vcopy" data-k="vcopy">복사</button><button data-a="vcard" data-k="vcard">카드</button><button class="ghost" data-a="vclear" data-k="vclear" aria-label="선택 해제"><span aria-hidden="true">✕</span></button></div>';}
   return '<main class="view bibwrap">'+head+'<div class="scroller bbody">'+verses+foot+'</div>'+abar+'</main>';
 }
 
@@ -1278,7 +1307,7 @@ function bkBuild(cb){
   var ph={},list=S.cards.filter(function(c){return c.ph;}),i=0;
   (function next(){
     if(i<list.length){var k=ckey(list[i++]);photoGet(k,function(v){if(v){ph[k]=v;}next();});return;}
-    cb(JSON.stringify({app:'ohneul-hanjul',v:1,at:CURK,name:S.name,log:S.log,read:S.read,plan:S.plan,saved:S.saved,bm:S.bm,notes:S.notes,cards:S.cards,photos:ph}));
+    cb(JSON.stringify({app:'ohneul-hanjul',v:1,at:CURK,name:S.name,log:S.log,read:S.read,plan:S.plan,saved:S.saved,bm:S.bm,vm:S.vm,notes:S.notes,cards:S.cards,photos:ph}));
   })();
 }
 function bkDone(){S.bkAt=CURK;BKF=null;S.sheet=null;render();toast('백업 파일을 만들었어요');}
@@ -1306,9 +1335,16 @@ function bkRead(txt){
   for(k in (d.log||{})){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&d.log[k]){o.log[k]=1;}}
   for(k in (d.read||{})){if(/^\d+$/.test(k)&&+k<TOTAL&&d.read[k]){o.read[k]=true;}}
   if(d.plan&&/^\d{4}-\d{2}-\d{2}$/.test(d.plan.start)){o.plan={start:d.plan.start};}
-  o.bm={};o.notes={};
+  o.bm={};o.vm={};o.notes={};
   function okCh(b,c){return BOOKS[b]&&c<BOOKS[b][2];}
   for(k in (d.bm||{})){var m=/^(\d{1,2}):(\d{1,3}):(\d{1,3})$/.exec(k);if(m&&okCh(+m[1],+m[2])&&+m[3]>=1&&+m[3]<=krv()[+m[1]][+m[2]].length&&+d.bm[k]>0){o.bm[k]=+d.bm[k];}}
+  for(k in (d.vm||{})){
+    var g=/^(\d{1,2}):(\d{1,3}):(\d{1,3})$/.exec(k),q=d.vm[k];
+    if(g&&okCh(+g[1],+g[2])&&q&&str(q.x,2000).trim()&&+q.t>0&&Array.isArray(q.vs)){
+      var mx=krv()[+g[1]][+g[2]].length,vv=q.vs.filter(function(n){return typeof n==='number'&&n%1===0&&n>=1&&n<=mx;});
+      if(vv.length){o.vm[k]={x:str(q.x,2000),t:+q.t,vs:vv};}
+    }
+  }
   for(k in (d.notes||{})){var h=/^(\d{1,2}):(\d{1,3})$/.exec(k),y=d.notes[k];if(h&&okCh(+h[1],+h[2])&&y&&str(y.x,2000).trim()&&+y.t>0){o.notes[k]={x:str(y.x,2000),t:+y.t};}}
   o.cards.forEach(function(c){if(c.ph){var v=(d.photos||{})[ckey(c)];if(typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)){o.photos[ckey(c)]=v;}else{c.ph=0;}}});
   return o;
@@ -1327,6 +1363,7 @@ function bkMerge(o){
   var e=0;
   for(k in o.bm){if(!S.bm[k]){S.bm[k]=o.bm[k];e++;}}
   // 같은 장에 서로 다른 기록이 있으면 둘 다 남긴다
+  for(k in o.vm){var y=S.vm[k],w=o.vm[k];if(!y){S.vm[k]=w;e++;}else{w.vs.forEach(function(n){if(y.vs.indexOf(n)<0){y.vs.push(n);}});if(y.x.indexOf(w.x.trim())<0){y.x=w.x.indexOf(y.x.trim())>=0?w.x:y.x+'\n\n'+w.x;y.t=Math.max(y.t,w.t);e++;}}}
   for(k in o.notes){var z=S.notes[k];if(!z){S.notes[k]=o.notes[k];e++;}else if(z.x.indexOf(o.notes[k].x.trim())<0){if(o.notes[k].x.indexOf(z.x.trim())>=0){z.x=o.notes[k].x;}else{z.x+='\n\n'+o.notes[k].x;}z.t=Math.max(z.t,o.notes[k].t);e++;}}
   if(!S.plan&&o.plan){S.plan=o.plan;}
   if(!S.name&&o.name){S.name=o.name;}
@@ -1361,16 +1398,22 @@ function sheetHtml(){
   }else if(S.sheet==='bkready'){
     inner='<h2>백업 파일이 준비됐어요</h2><p class="note-s" style="margin:0">아래 버튼을 누른 뒤 ‘파일에 저장’이나 카카오톡 ‘나와의 채팅’을 고르면 돼요.</p><button class="btn" data-a="bksave" data-k="bksave">파일로 저장</button><button class="btn quiet" data-a="closeSheet" data-k="close">취소</button>';
   }else if(S.sheet==='import'&&IMP){
-    inner='<h2>이 기록을 불러올까요?</h2><p class="note-s" style="margin:0 0 6px">'+(IMP.at?IMP.at.replace(/-0?/g,'.')+'에 만든 백업이에요. ':'')+'묵상 카드 <b>'+IMP.cards.length+'장</b>, 묵상한 날 <b>'+Object.keys(IMP.log).length+'일</b>, 통독 <b>'+Object.keys(IMP.read).length+'장</b>, 북마크 <b>'+Object.keys(IMP.bm).length+'개</b>, 장별 기록 <b>'+Object.keys(IMP.notes).length+'개</b>가 들어 있어요.</p>'+
+    inner='<h2>이 기록을 불러올까요?</h2><p class="note-s" style="margin:0 0 6px">'+(IMP.at?IMP.at.replace(/-0?/g,'.')+'에 만든 백업이에요. ':'')+'묵상 카드 <b>'+IMP.cards.length+'장</b>, 묵상한 날 <b>'+Object.keys(IMP.log).length+'일</b>, 통독 <b>'+Object.keys(IMP.read).length+'장</b>, 북마크 <b>'+Object.keys(IMP.bm).length+'개</b>, 메모와 기록 <b>'+(Object.keys(IMP.notes).length+Object.keys(IMP.vm).length)+'개</b>가 들어 있어요.</p>'+
       '<p class="note-s" style="margin:0">지금 폰에 있는 기록은 지워지지 않고, 없는 것만 더해져요.</p><button class="btn" data-a="bkdo" data-k="bkdo">불러오기</button><button class="btn quiet" data-a="closeSheet" data-k="close">취소</button>';
+  }else if(S.sheet==='memo'&&MEMO){
+    var mv=krv()[S.bk][S.chp],mo=S.vm[MEMO.k];
+    inner='<h2>'+BOOKS[S.bk][0]+' '+(S.chp+1)+':'+fmtV(MEMO.vs)+' <small class="meta">북마크했어요</small></h2><p class="memo-q">'+esc(MEMO.vs.map(function(n){return mv[n-1];}).join(' '))+'</p>'+
+      '<label class="sr-only" for="memota">이 말씀에 대한 메모</label><textarea id="memota" class="memo-ta" maxlength="500" placeholder="이 말씀에 대한 내 생각을 적어 보세요. 안 적어도 괜찮아요">'+esc(mo?mo.x:'')+'</textarea><button class="btn" data-a="closeSheet" data-k="close" style="margin-top:10px">완료</button>';
+  }else if(S.sheet==='unmark'){
+    inner='<h2>메모도 함께 지울까요?</h2><p class="note-s" style="margin:0 0 14px">북마크를 풀면 이 말씀에 쓴 메모도 지워져요. 지운 메모는 되돌릴 수 없어요.</p><button class="btn" data-a="unmarkdo" data-k="unmarkdo">북마크와 메모 지우기</button><button class="btn quiet" data-a="closeSheet" data-k="close">그대로 두기</button>';
   }else if(S.sheet==='reset'){
-    inner='<h2>통독을 처음부터 다시 시작할까요?</h2><p class="note-s" style="margin:0 0 14px">지금까지 읽은 <b>'+readTotal()+'장</b>의 기록이 모두 지워지고, 창세기 1장부터 다시 시작해요. 지운 기록은 되돌릴 수 없어요. 북마크와 장별 기록은 그대로 남아요.</p>'+
+    inner='<h2>통독을 처음부터 다시 시작할까요?</h2><p class="note-s" style="margin:0 0 14px">지금까지 읽은 <b>'+readTotal()+'장</b>의 기록이 모두 지워지고, 창세기 1장부터 다시 시작해요. 지운 기록은 되돌릴 수 없어요. 북마크와 메모, 장별 기록은 그대로 남아요.</p>'+
       '<button class="btn" data-a="planreset" data-k="planreset">지우고 처음부터 다시 시작</button><button class="btn quiet" data-a="closeSheet" data-k="close">취소</button>';
   }else{
     var sc=sheetCard();
     inner='<h2>'+(/^card:u/.test(S.sheet)?'성경에서 만든 카드':sc.k===CURK?'오늘의 카드':esc(sc.day)+'의 카드')+'</h2><div class="card-wrap">'+cardHtml(sc)+'</div>'+(sc.feel&&sc.feel!==MORE?'<p class="my-res"><small>나의 다짐</small>'+esc(sc.feel)+'</p>':'')+'<button class="btn quiet" data-a="saveold" data-k="saveold"><i class="ti ti-download" aria-hidden="true"></i>이미지로 저장 · 공유</button><button class="btn" data-a="closeSheet" data-k="close">닫기</button>';
   }
-  return '<div class="scrim" data-a="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="알림창">'+inner+'</div>';
+  return '<div class="scrim" data-a="closeSheet"></div><div class="sheet'+(S.sheet==='memo'?' top':'')+'" role="dialog" aria-modal="true" aria-label="알림창">'+inner+'</div>';
 }
 
 function secNo(x){return +(/\bc([0-4])\b/.exec(x.className)||[0,0])[1];}
@@ -1530,17 +1573,25 @@ function act(a,d){
   else if(a==='bkexport'){toast('백업 파일을 만들고 있어요');bkBuild(function(t){BKB=new Blob([t],{type:'text/plain'});BKF=null;try{BKF=new File([t],'오늘한줄-백업-'+CURK+'.txt',{type:'text/plain'});}catch(e){}bkSave();});}
   else if(a==='bksave'){bkSave();}
   else if(a==='bkimport'){var bf=document.getElementById('bkfile');if(bf){bf.click();}}
-  else if(a==='bkdo'){if(IMP){var mr=bkMerge(IMP);IMP=null;S.sheet=null;render();toast(mr[0]||mr[1]||mr[2]?'묵상 카드 '+mr[0]+'장, 묵상한 날 '+mr[1]+'일, 북마크·기록 '+mr[2]+'개를 더했어요':'이미 모두 있는 기록이에요');}}
+  else if(a==='bkdo'){if(IMP){var mr=bkMerge(IMP);IMP=null;S.sheet=null;render();toast(mr[0]||mr[1]||mr[2]?'묵상 카드 '+mr[0]+'장, 묵상한 날 '+mr[1]+'일, 북마크·메모 '+mr[2]+'개를 더했어요':'이미 모두 있는 기록이에요');}}
   else if(a==='morecards'){cardN+=20;render();}
   else if(a==='viewcard'){S.sheet='card:'+d.v;render();}
   else if(a==='closeSheet'){S.sheet=null;render();}
   else if(a==='copy'){copyText();}
   else if(a==='vsel'){var n=+d.v,ix=S.sel.indexOf(n),on=ix<0;if(on){S.sel.push(n);}else{S.sel.splice(ix,1);}render();if(on){var te=root.querySelector('[data-k="rv'+n+'"] .t');if(te){te.classList.add('sweep');}}}
   else if(a==='vmark'){
-    var off=selMarked(),now=Date.now(),cnt=S.sel.length;
-    S.sel.forEach(function(n){var mk=S.bk+':'+S.chp+':'+n;if(off){delete S.bm[mk];}else if(!S.bm[mk]){S.bm[mk]=now;}});
-    S.sel=[];render();toast(off?'북마크를 풀었어요':cnt+'절을 북마크했어요. 통독 탭에 모여요');
+    if(selMarked()){
+      if(losesMemo(S.sel)){S.sheet='unmark';render();return;}
+      unmark(S.sel);S.sel=[];render();toast('북마크를 풀었어요');
+    }else{
+      var now=Date.now(),pick=S.sel.slice();
+      pick.forEach(function(n){var mk=S.bk+':'+S.chp+':'+n;if(!S.bm[mk]){S.bm[mk]=now;}});
+      openMemo(pick);S.sel=[];render();
+    }
   }
+  else if(a==='unmarkdo'){unmark(S.sel);S.sel=[];S.sheet=null;render();toast('북마크와 메모를 지웠어요');}
+  else if(a==='vmemo'){openMemo(S.sel.slice());S.sel=[];render();}
+  else if(a==='memo'){if(S.vm[d.v]){openMemo(S.vm[d.v].vs.slice());S.sel=[];render();}}
   else if(a==='moremarks'){markN+=10;render();}
   else if(a==='openmark'){
     var g3=+d.v,first;S.bk=CH[g3][0];S.chp=CH[g3][1]-1;S.sel=[];S.pick=null;S.tab='bible';render();
@@ -1610,6 +1661,9 @@ root.addEventListener('input',function(e){
     S.feel=t.value.trim()?t.value:null;t.classList.toggle('on',!!ownRes());
     root.querySelectorAll('.c3 [data-a="feel"]').forEach(function(b){b.setAttribute('aria-pressed',String(RES[+b.dataset.v]===S.feel));});
     var pr=root.querySelector('.prayer');if(pr){pr.innerHTML=prayerHtml();}
+    snap();
+  }else if(t.id==='memota'&&MEMO){
+    if(t.value.trim()){S.vm[MEMO.k]={x:t.value,t:Date.now(),vs:MEMO.vs.slice()};}else{delete S.vm[MEMO.k];}
     snap();
   }else if(t.id==='chnote'){
     var nk=S.bk+':'+S.chp;if(t.value.trim()){S.notes[nk]={x:t.value,t:Date.now()};}else{delete S.notes[nk];}
