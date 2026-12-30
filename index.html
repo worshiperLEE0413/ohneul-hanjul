@@ -350,9 +350,6 @@ h1,h2,p{margin:0}
 @container feed (max-height:592px){.cs{padding-top:12px;padding-bottom:10px}.prayer{font-size:calc(16px*var(--z,1));line-height:1.5}.c1 .sents{gap:4px}.c1 .q-h{margin-bottom:5px}.c1 .chip{min-height:32px}}
 
 .phone[data-fs="1"]{--z:1.16}.phone[data-fs="2"]{--z:1.32}
-/* 큰 글자에서는 화면을 고정하지 않고 내용만큼 길어지게 해서 잘리지 않게 한다 */
-.phone[data-fs="1"] .cs:not(:has(.fill)),.phone[data-fs="2"] .cs:not(:has(.fill)){height:auto;min-height:100%;overflow:visible;flex:none}
-.phone[data-fs="1"] .cs .grow,.phone[data-fs="2"] .cs .grow{flex:none}.phone[data-fs="1"] .cs .grow.fill,.phone[data-fs="2"] .cs .grow.fill{flex:1}
 .phone[data-fs="1"] .tab span,.phone[data-fs="2"] .tab span{font-size:14px}
 .phone[data-fs="1"] .bklist .bkbtn,.phone[data-fs="2"] .bklist .bkbtn{word-break:keep-all}
 .c0 .kick-row{position:relative;min-height:32px}
@@ -376,9 +373,10 @@ h1,h2,p{margin:0}
 /* 아이폰은 16px보다 작은 입력칸을 누르면 화면이 확대되므로 막는다 */
 @supports (-webkit-touch-callout:none){.own-ta,.nm-in{font-size:calc(16px*var(--z,1))!important}}
 .c0 .kick-row .kicker{font-size:calc(14px*min(var(--z,1),1.1))}
-/* 큰 글자: 화면이 길어지므로 한 장씩 강제로 넘기지 않고 편하게 이어서 내려 읽는다 */
-.phone[data-fs="1"] .feed,.phone[data-fs="2"] .feed{scroll-snap-type:y proximity}
-.phone[data-fs="1"] .cs,.phone[data-fs="2"] .cs{scroll-snap-stop:normal}
+/* 큰 글자에서도 한 번 밀면 한 장: 내용이 많은 화면은 둘로 나누고(fitText가) 한 장에 맞춘다 */
+.c3b{--bg:var(--cobalt-soft)}
+.phone[data-fs="1"] .c4,.phone[data-fs="2"] .c4{--c4rest:calc(330px*var(--z,1) + 24px)}
+.phone[data-fs="1"] .c0 .grow:not(.fill),.phone[data-fs="2"] .c0 .grow:not(.fill){padding-top:12px}
 </style>
 </head>
 <body>
@@ -1033,12 +1031,13 @@ function screenToday(){
     '<div class="kick-row"><span class="kicker">'+TODAY+' · 하루 5분 말씀 앞에</span><button class="fsbtn" data-a="fsopen" data-k="fsopen" aria-label="글자 크기 바꾸기">가</button></div>'+skLine()+modeSeg()+coverBody(gate)+
     hint(gate?'':'위로 밀어 올려 이어 읽기')+'</section>';
   var sent=PASSAGE.verses.map(function(v){return '<button class="sbtn" data-a="hl" data-v="'+v.n+'" data-k="sv'+v.n+'" aria-pressed="'+(S.hl===v.n)+'"><sup>'+v.n+'</sup>'+esc(v.t)+'</button>';}).join('');
+  var big=S.fs>0,cut=function(cls,label,h){return big?'</div>'+hint(h)+'</section><section class="cs '+cls+'" aria-label="'+label+'"><div class="grow">':'';},gap=function(c){return big?'':' '+c;};
   var c1='<section class="cs c1" aria-label="문장과 단어 고르기">'+
     '<div class="grow"><p class="q-label">관찰</p><h2 class="q-h">마음에 와닿는 문장은 무엇인가요?</h2>'+
     '<div class="sents" role="group" aria-label="문장 고르기">'+sent+
     '<div class="ownbox'+(isOwn()?' on':'')+'"><label class="own-l" for="own">✎ 내 말로 직접 쓰기</label>'+
-    '<textarea id="own" class="own-ta" rows="2" maxlength="60" placeholder="와닿은 문장을 그대로, 또는 내 말로 적어 보세요">'+esc(S.own)+'</textarea></div></div>'+
-    '<p class="q-label sec-gap2">단어</p><h2 class="q-h q-h2">'+esc(S.leader.qObs)+'</h2>'+
+    '<textarea id="own" class="own-ta" rows="2" maxlength="60" placeholder="와닿은 문장을 그대로, 또는 내 말로 적어 보세요">'+esc(S.own)+'</textarea></div></div>'+cut('c1 c1b','단어 고르기','위로 밀어 올려 단어 고르기')+
+    '<p class="q-label'+gap('sec-gap2')+'">단어</p><h2 class="q-h q-h2">'+esc(S.leader.qObs)+'</h2>'+
     chipRow(WORDS.map(function(x){return x[0];}),'word',S.word,'단어 고르기','w-')+
     (w&&w[1]?'<div class="gloss">'+esc(w[1])+'</div>':'')+'</div>'+
     hint('위로 밀어 올려 이어 쓰기')+'</section>';
@@ -1051,8 +1050,8 @@ function screenToday(){
     '<div class="lnote"><p class="lnote-l">응원 한스푼</p><p class="lnote-t">'+esc(encToday())+'</p></div></div>'+
     hint('위로 밀어 올려 기도하기')+'</section>';
   var c3='<section class="cs c3" aria-label="기도">'+
-    '<div class="grow"><p class="q-label">기도</p><h2 class="q-h">이 말씀으로 드리는 한 문장 기도</h2><p class="prayer">'+prayerHtml()+'</p>'+
-    '<p class="q-label sec-gap">다짐 (선택)</p><h2 class="q-h">이 말씀을 읽고 난 후의 다짐은?</h2>'+
+    '<div class="grow"><p class="q-label">기도</p><h2 class="q-h">이 말씀으로 드리는 한 문장 기도</h2><p class="prayer">'+prayerHtml()+'</p>'+cut('c3 c3b','다짐 고르기','위로 밀어 올려 다짐하기')+
+    '<p class="q-label'+gap('sec-gap')+'">다짐 (선택)</p><h2 class="q-h">이 말씀을 읽고 난 후의 다짐은?</h2>'+
     '<div class="chips" role="group" aria-label="다짐">'+RES.map(function(x,i){return '<button class="chip small" data-a="feel" data-v="'+i+'" data-k="f'+i+'" aria-pressed="'+(S.feel===x)+'">'+esc(x)+'</button>';}).join('')+'</div></div>'+
     hint('위로 밀어 올려 카드 만들기')+'</section>';
   var c4='<section class="cs c4" aria-label="말씀카드">'+
@@ -1068,7 +1067,7 @@ function screenToday(){
       (ok?'':'<button class="btn quiet" data-a="goto" data-v="2" data-k="need">한 줄을 쓰면 저장할 수 있어요 · 쓰러 가기</button>'))+
     '<div class="foot-row"><button class="btn quiet" data-a="share" data-k="share"><i class="ti ti-share" aria-hidden="true"></i>공유하기</button><button class="btn quiet" data-a="copy" data-k="copy"><i class="ti ti-copy" aria-hidden="true"></i>문구 복사</button></div></div></section>';
   if(gate){c1=gateSec('c1','문장과 단어 고르기');c2=gateSec('c2','한 줄 묵상');c3=gateSec('c3','기도');c4=gateSec('c4','말씀카드');}
-  var rail='';for(var i=0;i<5;i++){rail+='<span'+(i===S.idx?' class="on"':'')+'></span>';}
+  var rail='';for(var i=0;i<(big&&!gate?7:5);i++){rail+='<span></span>';}
   return '<main class="view feedwrap" data-c="'+S.idx+'"><div class="feed" tabindex="0" aria-label="오늘의 묵상. 위아래로 스크롤하세요">'+c0+c1+c2+c3+c4+'</div><div class="rail" aria-hidden="true">'+rail+'</div></main>';
 }
 
@@ -1317,8 +1316,27 @@ function sheetHtml(){
   return '<div class="scrim" data-a="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="알림창">'+inner+'</div>';
 }
 
-function secTop(f,i){var x=f.querySelectorAll('.cs')[i];return x?x.offsetTop:i*f.clientHeight;}
+function secNo(x){return +(/\bc([0-4])\b/.exec(x.className)||[0,0])[1];}
+function secTop(f,i){var x=f.querySelectorAll('.cs.c'+i)[0];return x?x.offsetTop:i*f.clientHeight;}
 function secAt(f){var x=f.querySelectorAll('.cs'),y=f.scrollTop+f.clientHeight/2,k=0;for(var i=0;i<x.length;i++){if(x[i].offsetTop<=y){k=i;}}return k;}
+function setPage(f){
+  var k=secAt(f),x=f.querySelectorAll('.cs')[k],d=root.querySelectorAll('.rail span');
+  for(var j=0;j<d.length;j++){d[j].classList.toggle('on',j===k);}
+  if(x){setIdx(secNo(x));}
+}
+// 고른 글자 크기에서 시작해, 한 장에 다 들어갈 때까지만 조금씩 줄인다
+var FIT={};
+function fitText(){
+  var f=root.querySelector('.feed');if(!f||!f.clientHeight){return;}
+  var want=[1,1.16,1.32][S.fs||0],x=f.querySelectorAll('.cs'),base=PASSAGE.ref+S.fs+'|'+f.clientWidth+'x'+f.clientHeight+'|';
+  for(var i=0;i<x.length;i++){
+    if(x[i].querySelector('.fill')){continue;}
+    var z=FIT[base+i]||want;x[i].style.setProperty('--z',z);
+    while(z>.8&&x[i].scrollHeight>x[i].clientHeight){z=Math.round((z-.03)*100)/100;x[i].style.setProperty('--z',z);}
+    FIT[base+i]=z;
+  }
+}
+function refit(){var t=document.activeElement;if(t&&/^(TEXTAREA|INPUT)$/.test(t.tagName)){return;}FIT={};fitText();}
 function goCard(i,smooth){
   var f=root.querySelector('.feed');if(!f){return;}
   S.idx=i;var y=secTop(f,i);
@@ -1329,7 +1347,6 @@ function setIdx(i){
   if(i===S.idx){return;}
   S.idx=i;
   var w=root.querySelector('.feedwrap');if(w){w.setAttribute('data-c',i);}
-  var d=root.querySelectorAll('.rail span');for(var k=0;k<d.length;k++){d[k].classList.toggle('on',k===i);}
   snap();
 }
 function render(){setPassage();syncDraft();
@@ -1344,7 +1361,7 @@ function render(){setPassage();syncDraft();
   var sc2=root.querySelector('.scroller');
   if(sc2&&prev===key){sc2.scrollTop=st;}
   var fd2=root.querySelector('.feed');
-  if(fd2){fd2.style.scrollBehavior='auto';fd2.scrollTop=(ft!==null)?ft:secTop(fd2,S.idx);}
+  if(fd2){fitText();fd2.style.scrollBehavior='auto';fd2.scrollTop=(ft!==null)?ft:secTop(fd2,S.idx);setPage(fd2);}
   var focused=false;
   if(k){var el=root.querySelector('[data-k="'+k.replace(/"/g,'')+'"]');if(el){el.focus({preventScroll:true});focused=true;}}
   if(S.sheet&&!focused){var b=root.querySelector('.sheet button');if(b){b.focus();}}
@@ -1452,7 +1469,7 @@ function act(a,d){
   else if(a==='post'){if(S.line.trim().length<2){return;}syncCard(true);if(!S.log){S.log={};}S.log[CURK]=1;render();var rr=recInfo();toast(rr.streak>1?('카드에 저장했어요 · '+rr.streak+'일째 이어 가는 중'):'카드에 저장했어요 · 기록이 시작됐어요');}
   else if(a==='share'){S.sheet='share';render();}
   else if(a==='fsopen'){S.sheet='fs';render();}
-  else if(a==='fsset'){S.fs=+d.v;render();goCard(S.idx,false);}
+  else if(a==='fsset'){var wi=S.idx;S.fs=+d.v;render();goCard(wi,false);}
   else if(a==='bkexport'){toast('백업 파일을 만들고 있어요');bkBuild(function(t){BKB=new Blob([t],{type:'text/plain'});BKF=null;try{BKF=new File([t],'오늘한줄-백업-'+CURK+'.txt',{type:'text/plain'});}catch(e){}bkSave();});}
   else if(a==='bksave'){bkSave();}
   else if(a==='bkimport'){var bf=document.getElementById('bkfile');if(bf){bf.click();}}
@@ -1529,8 +1546,9 @@ root.addEventListener('input',function(e){
 });
 root.addEventListener('scroll',function(e){
   var f=e.target;
-  if(f&&f.classList&&f.classList.contains('feed')&&f.clientHeight){setIdx(secAt(f));}
+  if(f&&f.classList&&f.classList.contains('feed')&&f.clientHeight){setPage(f);}
 },true);
+window.addEventListener('resize',refit);if(document.fonts&&document.fonts.addEventListener){document.fonts.addEventListener('loadingdone',refit);}
 document.addEventListener('visibilitychange',function(){if(!document.hidden){checkDay();}});
 window.addEventListener('pageshow',function(){checkDay();});window.addEventListener('focus',function(){checkDay();});
 setInterval(function(){checkDay(true);},60000);
