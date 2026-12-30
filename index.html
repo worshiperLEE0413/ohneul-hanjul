@@ -321,6 +321,10 @@ h1,h2,p{margin:0}
 .gatebox .btn{margin-top:4px}
 .btn[disabled]{opacity:.4}
 .c0 .kick-row{justify-content:center}
+.sk{align-self:center;display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 6px;border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;opacity:.85;cursor:pointer;min-height:28px}
+.sk .ti{font-size:14px}
+.sk-done{text-align:center;margin:0 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+@media(max-height:680px){.sk{margin-top:2px;min-height:24px}}
 .c0 .kicker{background:none;padding:6px 0;font-size:14px}
 .mseg{align-self:center}
 .nm-in{width:100%;max-width:260px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:15px;text-align:center;background:#fff;color:var(--ink)}
@@ -692,7 +696,7 @@ function screenToday(){
   var gate=readGate();
   if(S.mode==='read'&&!S.rd){S.rd={g:null,a:null,z:null,done:false};}
   var c0='<section class="cs c0" aria-label="오늘 나에게 하시는 말씀">'+
-    '<div class="kick-row"><span class="kicker">'+TODAY+' · 하루 5분 말씀 앞에</span></div>'+modeSeg()+coverBody(gate)+
+    '<div class="kick-row"><span class="kicker">'+TODAY+' · 하루 5분 말씀 앞에</span></div>'+skLine()+modeSeg()+coverBody(gate)+
     hint(gate?'':'위로 밀어 올려 이어 읽기')+'</section>';
   var sent=PASSAGE.verses.map(function(v){return '<button class="sbtn" data-a="hl" data-v="'+v.n+'" data-k="sv'+v.n+'" aria-pressed="'+(S.hl===v.n)+'"><sup>'+v.n+'</sup>'+esc(v.t)+'</button>';}).join('');
   var c1='<section class="cs c1" aria-label="문장과 단어 고르기">'+
@@ -725,7 +729,7 @@ function screenToday(){
     '<button class="switch" role="switch" data-a="name" data-k="name" aria-checked="'+S.showName+'"><span class="track"></span>이름 넣기</button></div><input id="bgfile" type="file" accept="image/*" hidden>'+
     (S.showName?'<input id="nm" class="nm-in" type="text" maxlength="12" autocomplete="off" placeholder="이름이나 별명을 적어 보세요" aria-label="카드에 넣을 이름" value="'+esc(S.name||'')+'">':'')+'</div></div>'+
     '<div class="s-foot" style="padding:6px 0 0">'+(S.posted?
-      '<button class="btn" data-a="tab" data-v="cards" data-k="main"><i class="ti ti-photo" aria-hidden="true"></i>내 카드 보기</button>':
+      skDone()+'<button class="btn" data-a="tab" data-v="cards" data-k="main"><i class="ti ti-photo" aria-hidden="true"></i>내 카드 보기</button>':
       '<button class="btn" data-a="post" data-k="main"'+(ok?'':' disabled')+'><i class="ti ti-bookmark" aria-hidden="true"></i>카드에 저장</button>'+
       (ok?'':'<button class="btn quiet" data-a="goto" data-v="2" data-k="need">한 줄을 쓰면 저장할 수 있어요 · 쓰러 가기</button>'))+
     '<div class="foot-row"><button class="btn quiet" data-a="share" data-k="share"><i class="ti ti-share" aria-hidden="true"></i>공유하기</button><button class="btn quiet" data-a="copy" data-k="copy"><i class="ti ti-copy" aria-hidden="true"></i>문구 복사</button></div></div></section>';
@@ -825,6 +829,15 @@ function recInfo(){
   var total=0,month=0,k,ym=ymd(t0).slice(0,7);
   for(k in (S.log||{})){if(S.log[k]){total++;if(k.slice(0,7)===ym){month++;}}}
   return {streak:n,doneToday:doneToday,total:total,month:month,t0:t0};
+}
+function skLine(){
+  var r=recInfo();if(r.streak<1){return '';}
+  var t=r.doneToday?(r.streak+'일째 말씀 앞에 이어 가는 중'):('어제까지 '+r.streak+'일 이어 왔어요');
+  return '<button class="sk" data-a="tab" data-v="cards" data-k="sk"><i class="ti ti-calendar-check" aria-hidden="true"></i>'+t+'<i class="ti ti-chevron-right" aria-hidden="true"></i></button>';
+}
+function skDone(){
+  var r=recInfo();if(!r.doneToday){return '';}
+  return '<p class="sk-done">'+(r.streak>1?('오늘로 '+r.streak+'일째 말씀 앞에 섰어요'):'오늘부터 묵상 기록이 시작됐어요')+'</p>';
 }
 function recHtml(){
   var r=recInfo(),msg,sub;
@@ -1009,7 +1022,7 @@ function act(a,d){
   else if(a==='pickbg'){var fi=document.getElementById('bgfile');if(fi){fi.click();}}
   else if(a==='clearbg'){S.bg=null;render();toast('사진을 뺐어요');}
   else if(a==='saveimg'){S.sheet=null;render();saveCardImage();}
-  else if(a==='post'){S.posted=true;S.postDay=dayIdx();if(!S.log){S.log={};}S.log[ymd(new Date())]=1;render();toast('카드에 저장했어요');}
+  else if(a==='post'){S.posted=true;S.postDay=dayIdx();if(!S.log){S.log={};}S.log[ymd(new Date())]=1;render();var rr=recInfo();toast(rr.streak>1?('카드에 저장했어요 · '+rr.streak+'일째 이어 가는 중'):'카드에 저장했어요 · 기록이 시작됐어요');}
   else if(a==='share'){S.sheet='share';render();}
   else if(a==='viewcard'){S.sheet='card:'+d.v;render();}
   else if(a==='closeSheet'){S.sheet=null;render();}
