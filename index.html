@@ -371,12 +371,29 @@ h1,h2,p{margin:0}
 .remind{display:block;width:calc(100% - 32px);margin:0 16px 12px;padding:12px 16px;border-radius:16px;background:var(--cobalt-soft);font-size:calc(14px*var(--z,1));line-height:1.5;word-break:keep-all}
 .remind b{color:var(--cobalt)}
 /* 아이폰은 16px보다 작은 입력칸을 누르면 화면이 확대되므로 막는다 */
-@supports (-webkit-touch-callout:none){.own-ta,.nm-in{font-size:calc(16px*var(--z,1))!important}}
+@supports (-webkit-touch-callout:none){.own-ta,.nm-in,.res-in{font-size:max(16px,calc(16px*var(--z,1)))!important}}
 .c0 .kick-row .kicker{font-size:calc(14px*min(var(--z,1),1.1))}
 /* 큰 글자에서도 한 번 밀면 한 장: 내용이 많은 화면은 둘로 나누고(fitText가) 한 장에 맞춘다 */
 .c3b{--bg:var(--cobalt-soft)}
 .phone[data-fs="1"] .c4,.phone[data-fs="2"] .c4{--c4rest:calc(330px*var(--z,1) + 24px)}
 .phone[data-fs="1"] .c0 .grow:not(.fill),.phone[data-fs="2"] .c0 .grow:not(.fill){padding-top:12px}
+.res-in{display:block;width:100%;min-height:46px;margin-top:8px;border:1px dashed var(--cobalt);border-radius:16px;padding:0 14px;background:rgba(255,255,255,.7);font-family:var(--serif);font-size:calc(16px*var(--z,1));color:var(--ink)}
+.res-in::placeholder{color:rgba(43,36,32,.55);font-size:calc(14px*var(--z,1))}
+.res-in.on{border-style:solid;background:#fff;box-shadow:inset 0 0 0 1px var(--cobalt)}
+.sheet .my-res{text-align:center;font-size:calc(15px*var(--z,1));line-height:1.5;margin:0 0 10px;word-break:keep-all;overflow-wrap:anywhere}.my-res small{display:block;font-size:calc(13px*var(--z,1));color:var(--cobalt);font-weight:600}
+.rv .bm{color:var(--cobalt);font-size:calc(17px*var(--z,1));margin-left:3px;vertical-align:-2px}
+.abar{flex-wrap:wrap}.abar span{white-space:nowrap}.abar button{padding:0 11px;white-space:nowrap}
+.chnote{width:100%;margin:6px 0 10px;padding:14px 16px 12px;border-radius:18px;background:var(--cobalt-soft)}
+.chnote label{display:block;font-weight:700;font-size:calc(15px*var(--z,1));margin-bottom:8px}
+.chnote textarea{display:block;width:100%;resize:vertical;min-height:112px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;font-family:var(--serif);font-size:calc(17px*var(--z,1));line-height:1.6;color:var(--ink)}
+.chnote .note-s{margin:8px 0 0}
+.mk{display:block;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);word-break:keep-all;overflow-wrap:anywhere}
+.mk:first-of-type{border-top:0;padding-top:4px}
+.mk-r{display:flex;justify-content:space-between;gap:10px;font-size:calc(14px*var(--z,1));font-weight:700;color:var(--cobalt)}
+.mk-r span:last-child{font-weight:400;color:var(--mute);white-space:nowrap}
+.mk-v{display:block;font-family:var(--serif);font-size:calc(16px*var(--z,1));line-height:1.6;margin-top:3px}
+.mk-n{display:block;font-size:calc(15px*var(--z,1));line-height:1.55;margin-top:5px;padding:8px 12px;border-radius:12px;background:var(--cobalt-soft);white-space:pre-line}
+#toast{width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;border-radius:22px;word-break:keep-all;text-align:center}
 </style>
 </head>
 <body>
@@ -905,7 +922,7 @@ var BOFF=[];(function(){var o=0;BOOKS.forEach(function(b){BOFF.push(o);o+=b[2];}
 var KRV=null;
 function krv(){if(!KRV){KRV=JSON.parse(document.getElementById('krv').textContent);}return KRV;}
 function fmtV(a){a=a.slice().sort(function(x,y){return x-y;});var out=[],i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]===a[j]+1){j++;}out.push(j>i?a[i]+'-'+a[j]:''+a[i]);i=j+1;}return out.join(',');}
-var S0=function(){return {tab:'today',idx:0,word:null,feel:null,hl:null,own:'',line:'',tpl:'day',dayOv:null,log:{},showName:true,name:'',bg:null,posted:false,sheet:null,read:{},plan:null,mode:'qt',rd:null,bk:49,chp:3,sel:[],pick:null,pickT:'nt',saved:[],cards:[],cref:null,fs:0,bkAt:'',
+var S0=function(){return {tab:'today',idx:0,word:null,feel:null,hl:null,own:'',line:'',tpl:'day',dayOv:null,log:{},showName:true,name:'',bg:null,posted:false,sheet:null,read:{},plan:null,mode:'qt',rd:null,bk:49,chp:3,sel:[],pick:null,pickT:'nt',saved:[],bm:{},notes:{},cards:[],cref:null,fs:0,bkAt:'',
   leader:{note:'이번 주는 빌립보서 4장을 한 단락씩 함께 읽어요. 못 읽은 날은 괜찮아요. 오늘부터 이어 읽으면 돼요.',qObs:'눈에 띄는 단어를 하나 골라 보세요',qFeel:'이 말씀을 읽는 지금, 내 마음은?',qApply:'오늘 한 가지만 해 본다면?'}};};
 var S=S0();
 var root=document.getElementById('app');
@@ -979,8 +996,13 @@ function todayCard(){
   var v=quoteVerse(),own=isOwn();
   var pc=curCard();return {dk:pc?pc.dk:dayIdx(),tpl:S.tpl,q:own?ownHtml():quoteHtml(v),ref:refN(own?rangeOf():v.n)+' · '+PASSAGE.ver,line:S.line||'여기에 오늘의 한 줄이 들어가요',name:(S.showName&&(S.name||'').trim())?'— '+S.name.trim():'',day:cardDay(),bg:S.bg||''};
 }
+function ownRes(){return S.feel&&RES.indexOf(S.feel)<0?S.feel:'';}
+function resLine(){
+  var t=(S.feel||'').trim().replace(/[.!~\s]+$/,'');if(!t||t===MORE){return '';}
+  return /기$/.test(t)?' 오늘 저는 <b>'+esc(t)+'</b>로 다짐합니다.':' 오늘 저의 다짐은 “<b>'+esc(t)+'</b>”입니다.';
+}
 function prayerHtml(){
-  var fp=(S.feel&&RES.indexOf(S.feel)>=0&&S.feel!==MORE)?' 오늘 저는 <b>'+esc(S.feel)+'</b>로 다짐합니다.':'';
+  var fp=resLine();
   if(PASSAGE.gen){return '하나님, 오늘 읽은 '+esc(PASSAGE.ref)+' 말씀에서 마음에 남은 단어는 <mark>'+esc(S.word||'말씀')+'</mark>입니다.'+fp+' 이 말씀이 오늘 하루 제 마음과 생각과 발걸음에 머물게 해 주세요. 아멘.';}
   var m=/^([^,.]*(?:하나님|예수님|주님|성령님|아버지|여호와여|주여)), ([\s\S]+)$/.exec(PASSAGE.prayer),call=m?m[1]:'하나님',rest=m?m[2]:PASSAGE.prayer;
   return esc(call)+', 오늘 말씀에서 마음에 남은 단어는 <mark>'+esc(S.word||'말씀')+'</mark>입니다.'+fp+' '+esc(rest)+' 아멘.';
@@ -1023,6 +1045,7 @@ function coverBody(gate){
     (S.mode==='read'?'<button class="link-btn quietb" data-a="rdreset" data-k="rdreset" style="margin-top:6px">다른 구절 고르기</button>':'')+
     (curCard()?'<p class="done-tag"><i class="ti ti-check" aria-hidden="true"></i>오늘 묵상 완료</p>':'')+'</div>';
 }
+var SMALLH=window.innerHeight<700;
 function screenToday(){
   var w=WORDS.filter(function(x){return x[0]===S.word;})[0],qv=quoteVerse(),ok=S.line.trim().length>=2;
   var gate=readGate();
@@ -1031,13 +1054,13 @@ function screenToday(){
     '<div class="kick-row"><span class="kicker">'+TODAY+' · 하루 5분 말씀 앞에</span><button class="fsbtn" data-a="fsopen" data-k="fsopen" aria-label="글자 크기 바꾸기">가</button></div>'+skLine()+modeSeg()+coverBody(gate)+
     hint(gate?'':'위로 밀어 올려 이어 읽기')+'</section>';
   var sent=PASSAGE.verses.map(function(v){return '<button class="sbtn" data-a="hl" data-v="'+v.n+'" data-k="sv'+v.n+'" aria-pressed="'+(S.hl===v.n)+'"><sup>'+v.n+'</sup>'+esc(v.t)+'</button>';}).join('');
-  var big=S.fs>0,cut=function(cls,label,h){return big?'</div>'+hint(h)+'</section><section class="cs '+cls+'" aria-label="'+label+'"><div class="grow">':'';},gap=function(c){return big?'':' '+c;};
+  var big=S.fs>0,big3=big||SMALLH,cut=function(cls,label,h,on){return on?'</div>'+hint(h)+'</section><section class="cs '+cls+'" aria-label="'+label+'"><div class="grow">':'';},gap=function(c,on){return on?'':' '+c;};
   var c1='<section class="cs c1" aria-label="문장과 단어 고르기">'+
     '<div class="grow"><p class="q-label">관찰</p><h2 class="q-h">마음에 와닿는 문장은 무엇인가요?</h2>'+
     '<div class="sents" role="group" aria-label="문장 고르기">'+sent+
     '<div class="ownbox'+(isOwn()?' on':'')+'"><label class="own-l" for="own">✎ 내 말로 직접 쓰기</label>'+
-    '<textarea id="own" class="own-ta" rows="2" maxlength="60" placeholder="와닿은 문장을 그대로, 또는 내 말로 적어 보세요">'+esc(S.own)+'</textarea></div></div>'+cut('c1 c1b','단어 고르기','위로 밀어 올려 단어 고르기')+
-    '<p class="q-label'+gap('sec-gap2')+'">단어</p><h2 class="q-h q-h2">'+esc(S.leader.qObs)+'</h2>'+
+    '<textarea id="own" class="own-ta" rows="2" maxlength="60" placeholder="와닿은 문장을 그대로, 또는 내 말로 적어 보세요">'+esc(S.own)+'</textarea></div></div>'+cut('c1 c1b','단어 고르기','위로 밀어 올려 단어 고르기',big)+
+    '<p class="q-label'+gap('sec-gap2',big)+'">단어</p><h2 class="q-h q-h2">'+esc(S.leader.qObs)+'</h2>'+
     chipRow(WORDS.map(function(x){return x[0];}),'word',S.word,'단어 고르기','w-')+
     (w&&w[1]?'<div class="gloss">'+esc(w[1])+'</div>':'')+'</div>'+
     hint('위로 밀어 올려 이어 쓰기')+'</section>';
@@ -1050,9 +1073,10 @@ function screenToday(){
     '<div class="lnote"><p class="lnote-l">응원 한스푼</p><p class="lnote-t">'+esc(encToday())+'</p></div></div>'+
     hint('위로 밀어 올려 기도하기')+'</section>';
   var c3='<section class="cs c3" aria-label="기도">'+
-    '<div class="grow"><p class="q-label">기도</p><h2 class="q-h">이 말씀으로 드리는 한 문장 기도</h2><p class="prayer">'+prayerHtml()+'</p>'+cut('c3 c3b','다짐 고르기','위로 밀어 올려 다짐하기')+
-    '<p class="q-label'+gap('sec-gap')+'">다짐 (선택)</p><h2 class="q-h">이 말씀을 읽고 난 후의 다짐은?</h2>'+
-    '<div class="chips" role="group" aria-label="다짐">'+RES.map(function(x,i){return '<button class="chip small" data-a="feel" data-v="'+i+'" data-k="f'+i+'" aria-pressed="'+(S.feel===x)+'">'+esc(x)+'</button>';}).join('')+'</div></div>'+
+    '<div class="grow"><p class="q-label">기도</p><h2 class="q-h">이 말씀으로 드리는 한 문장 기도</h2><p class="prayer">'+prayerHtml()+'</p>'+cut('c3 c3b','다짐 고르기','위로 밀어 올려 다짐하기',big3)+
+    '<p class="q-label'+gap('sec-gap',big3)+'">다짐 (선택)</p><h2 class="q-h">이 말씀을 읽고 난 후의 다짐은?</h2>'+
+    '<div class="chips" role="group" aria-label="다짐">'+RES.map(function(x,i){return '<button class="chip small" data-a="feel" data-v="'+i+'" data-k="f'+i+'" aria-pressed="'+(S.feel===x)+'">'+esc(x)+'</button>';}).join('')+'</div>'+
+    '<input id="ownres" class="res-in'+(ownRes()?' on':'')+'" type="text" maxlength="40" autocomplete="off" aria-label="다짐 직접 쓰기" placeholder="✎ 직접 쓰기 (예: 엄마께 전화하기)" value="'+esc(ownRes())+'"></div>'+
     hint('위로 밀어 올려 카드 만들기')+'</section>';
   var c4='<section class="cs c4" aria-label="말씀카드">'+
     '<div class="grow"><div class="card-wrap">'+cardHtml(todayCard())+'</div>'+
@@ -1067,7 +1091,7 @@ function screenToday(){
       (ok?'':'<button class="btn quiet" data-a="goto" data-v="2" data-k="need">한 줄을 쓰면 저장할 수 있어요 · 쓰러 가기</button>'))+
     '<div class="foot-row"><button class="btn quiet" data-a="share" data-k="share"><i class="ti ti-share" aria-hidden="true"></i>공유하기</button><button class="btn quiet" data-a="copy" data-k="copy"><i class="ti ti-copy" aria-hidden="true"></i>문구 복사</button></div></div></section>';
   if(gate){c1=gateSec('c1','문장과 단어 고르기');c2=gateSec('c2','한 줄 묵상');c3=gateSec('c3','기도');c4=gateSec('c4','말씀카드');}
-  var rail='';for(var i=0;i<(big&&!gate?7:5);i++){rail+='<span></span>';}
+  var rail='';for(var i=0;i<(gate?5:5+(big?1:0)+(big3?1:0));i++){rail+='<span></span>';}
   return '<main class="view feedwrap" data-c="'+S.idx+'"><div class="feed" tabindex="0" aria-label="오늘의 묵상. 위아래로 스크롤하세요">'+c0+c1+c2+c3+c4+'</div><div class="rail" aria-hidden="true">'+rail+'</div></main>';
 }
 
@@ -1078,7 +1102,7 @@ function readStart(){
     '<section class="pcard"><h2>성경 1독, 오늘부터 시작해 볼까요?</h2>'+
     '<p class="note-s" style="margin:0 0 6px">창세기 1장부터 계시록까지 365일 동안 하루 3~4장씩 읽어요. 첫날 분량은 창세기 1–3장이에요.</p>'+
     '<p class="note-s" style="margin:0 0 14px">못 읽은 날이 있어도 괜찮아요. 밀린 분량은 비난 없이 모아 두고, 읽을 때마다 체크하면 돼요.</p>'+
-    '<button class="btn" data-a="planstart" data-k="planstart"><i class="ti ti-player-play" aria-hidden="true"></i>오늘부터 시작하기</button></section>'+
+    '<button class="btn" data-a="planstart" data-k="planstart"><i class="ti ti-player-play" aria-hidden="true"></i>오늘부터 시작하기</button></section>'+(markList().length?marksHtml():'')+
     '<p class="note-s" style="padding:0 6px 8px">통독으로 성경 전체를 넓게 읽고, 오늘 탭에서는 한 단락을 깊이 읽어요.</p></div></main>';
 }
 function screenRead(){
@@ -1111,6 +1135,7 @@ function screenRead(){
     (allToday?'<p class="note-s" style="color:var(--ok);font-weight:600">오늘 분량을 마쳤어요.</p>':'')+'</section>'+
     (behind.length?'<section class="pcard"><h2>밀린 분량 '+behind.length+'장</h2><p class="note-s" style="margin:0 0 10px">괜찮아요. 읽을 때마다 눌러서 체크하면 돼요.</p><div class="chips">'+shown+more+'</div></section>':
       '<section class="pcard"><h2>밀린 분량 없음</h2><p class="note-s" style="margin:0">계획대로 잘 읽고 있어요.</p></section>')+
+    marksHtml()+
     '<section class="pcard"><h2>통독 지도</h2><div class="bkgrid" role="img" aria-label="66권 읽은 정도">'+cells+'</div>'+
     '<div class="legend"><span><i class="lg"></i>안 읽음</span><span><i class="lg part"></i>읽는 중</span><span><i class="lg full"></i>다 읽음</span></div>'+
     '<div class="two"><div><p class="meta">구약 '+otDone+' / '+otT+'장</p><div class="meter"><span style="width:'+Math.round(otDone/otT*100)+'%"></span></div></div>'+
@@ -1138,18 +1163,42 @@ function pickHtml(){
   }
   return '<main class="view bibwrap">'+h+'<div class="scroller bbody">'+body+'</div></main>';
 }
+// ---- 북마크(절)와 기록(장)
+var markN=5;
+function selMarked(){return S.sel.length>0&&S.sel.every(function(n){return S.bm[S.bk+':'+S.chp+':'+n];});}
+function markList(){
+  var g={},k;
+  function at(b,c){var id=b+':'+c;return g[id]||(g[id]={b:+b,c:+c,vs:[],x:'',t:0});}
+  for(k in S.bm){var a=k.split(':'),o=at(a[0],a[1]);o.vs.push(+a[2]);o.t=Math.max(o.t,S.bm[k]);}
+  for(k in S.notes){var p=k.split(':'),q=at(p[0],p[1]);q.x=S.notes[k].x;q.t=Math.max(q.t,S.notes[k].t);}
+  return Object.keys(g).map(function(id){g[id].vs.sort(function(x,y){return x-y;});return g[id];}).sort(function(x,y){return y.t-x.t;});
+}
+function cutText(t,n){return t.length>n?t.slice(0,n)+'…':t;}
+function marksHtml(){
+  var L=markList(),nb=Object.keys(S.bm).length,nn=Object.keys(S.notes).length;
+  return '<section class="pcard marks"><h2>북마크와 기록'+(L.length?' <small class="meta">북마크 '+nb+' · 기록 '+nn+'</small>':'')+'</h2>'+
+    (L.length?L.slice(0,markN).map(function(o){
+      var d=new Date(o.t);
+      return '<button class="mk" data-a="openmark" data-v="'+BOFF_I(o.b,o.c)+'" data-k="mk'+o.b+'-'+o.c+'"><span class="mk-r"><span>'+BOOKS[o.b][0]+' '+(o.c+1)+(o.vs.length?':'+fmtV(o.vs):'장')+'</span><span>'+(d.getMonth()+1)+'월 '+d.getDate()+'일</span></span>'+
+        (o.vs.length?'<span class="mk-v">'+esc(cutText(o.vs.map(function(n){return krv()[o.b][o.c][n-1];}).join(' '),90))+'</span>':'')+(o.x?'<span class="mk-n">'+esc(cutText(o.x.trim(),120))+'</span>':'')+'</button>';
+    }).join('')+(L.length>markN?'<button class="btn quiet" data-a="moremarks" data-k="moremarks">더 보기 ('+(L.length-markN)+')</button>':''):
+    '<p class="note-s" style="margin:0">성경을 읽다가 절을 누르면 북마크할 수 있고, 장 맨 아래에 기록을 남길 수 있어요. 남긴 것은 여기에 모여요.</p>')+'</section>';
+}
+function BOFF_I(b,c){return BOFF[b]+c;}
 function screenBible(){
   if(S.pick){return pickHtml();}
   var b=S.bk,c=S.chp,vs=krv()[b][c],gi=BOFF[b]+c,done=isRead(gi);
-  var verses=vs.map(function(t,i){var n=i+1;return '<button class="rv" data-a="vsel" data-v="'+n+'" data-k="rv'+n+'" aria-pressed="'+(S.sel.indexOf(n)>=0)+'"><sup>'+n+'</sup><span class="t">'+esc(t)+'</span></button>';}).join('');
+  var verses=vs.map(function(t,i){var n=i+1;return '<button class="rv" data-a="vsel" data-v="'+n+'" data-k="rv'+n+'" aria-pressed="'+(S.sel.indexOf(n)>=0)+'"><sup>'+n+'</sup><span class="t">'+esc(t)+'</span>'+(S.bm[b+':'+c+':'+n]?'<i class="ti ti-bookmark-filled bm" aria-hidden="true"></i><span class="sr-only"> 북마크</span>':'')+'</button>';}).join('');
+  var note=S.notes[b+':'+c];
   var head='<div class="bhead"><button class="icon-btn" data-a="chstep" data-v="-1" data-k="cprev" aria-label="이전 장"'+(gi===0?' disabled':'')+'><span class="glyph" aria-hidden="true">‹</span></button>'+
     '<button class="title" data-a="pickopen" data-k="popen">'+BOOKS[b][0]+' '+(c+1)+'장 <span aria-hidden="true">▾</span></button><button class="fsbtn" data-a="fsopen" data-k="fsopen" aria-label="글자 크기 바꾸기">가</button>'+
     '<button class="icon-btn" data-a="chstep" data-v="1" data-k="cnext" aria-label="다음 장"'+(gi===TOTAL-1?' disabled':'')+'><span class="glyph" aria-hidden="true">›</span></button></div>';
   var foot='<div class="bfoot"><button class="link-btn'+(done?' on':'')+'" data-a="readmark" data-k="rmark" aria-pressed="'+done+'"><i class="ti ti-'+(done?'check':'circle')+'" aria-hidden="true"></i>'+(done?'통독에 읽음 표시됨':'이 장을 읽었어요')+'</button>'+
-    '<p class="note-s">절을 눌러 형광펜을 칠하면 복사하거나 말씀카드로 만들 수 있어요.</p>'+
+    '<div class="chnote"><label for="chnote">'+BOOKS[b][0]+' '+(c+1)+'장을 읽고 남기는 기록</label><textarea id="chnote" rows="4" maxlength="500" placeholder="마음에 남은 것, 궁금한 것, 기도 제목을 적어 보세요">'+esc(note?note.x:'')+'</textarea><p class="note-s">쓰는 대로 저장되고, 통독 탭에서 모아 볼 수 있어요.</p></div>'+
+    '<p class="note-s">절을 누르면 북마크하거나 복사하고, 말씀카드로 만들 수 있어요.</p>'+
     '<p class="note-s">개역한글(1961) · 공개 도메인 본문이에요. 비공식 데이터라 정식 출시 전에 대한성서공회 본문과 대조해야 해요.</p></div>';
   var abar='';
-  if(S.sel.length){abar='<div class="abar" role="region" aria-label="선택한 절"><span>'+S.sel.length+'절 선택</span><button data-a="vcopy" data-k="vcopy">문구 복사</button><button data-a="vcard" data-k="vcard">카드로 만들기</button><button class="ghost" data-a="vclear" data-k="vclear" aria-label="선택 해제"><span aria-hidden="true">✕</span></button></div>';}
+  if(S.sel.length){abar='<div class="abar" role="region" aria-label="선택한 절"><span>'+S.sel.length+'절</span><button data-a="vmark" data-k="vmark">'+(selMarked()?'북마크 해제':'북마크')+'</button><button data-a="vcopy" data-k="vcopy">복사</button><button data-a="vcard" data-k="vcard">카드</button><button class="ghost" data-a="vclear" data-k="vclear" aria-label="선택 해제"><span aria-hidden="true">✕</span></button></div>';}
   return '<main class="view bibwrap">'+head+'<div class="scroller bbody">'+verses+foot+'</div>'+abar+'</main>';
 }
 
@@ -1229,7 +1278,7 @@ function bkBuild(cb){
   var ph={},list=S.cards.filter(function(c){return c.ph;}),i=0;
   (function next(){
     if(i<list.length){var k=ckey(list[i++]);photoGet(k,function(v){if(v){ph[k]=v;}next();});return;}
-    cb(JSON.stringify({app:'ohneul-hanjul',v:1,at:CURK,name:S.name,log:S.log,read:S.read,plan:S.plan,saved:S.saved,cards:S.cards,photos:ph}));
+    cb(JSON.stringify({app:'ohneul-hanjul',v:1,at:CURK,name:S.name,log:S.log,read:S.read,plan:S.plan,saved:S.saved,bm:S.bm,notes:S.notes,cards:S.cards,photos:ph}));
   })();
 }
 function bkDone(){S.bkAt=CURK;BKF=null;S.sheet=null;render();toast('백업 파일을 만들었어요');}
@@ -1257,6 +1306,10 @@ function bkRead(txt){
   for(k in (d.log||{})){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&d.log[k]){o.log[k]=1;}}
   for(k in (d.read||{})){if(/^\d+$/.test(k)&&+k<TOTAL&&d.read[k]){o.read[k]=true;}}
   if(d.plan&&/^\d{4}-\d{2}-\d{2}$/.test(d.plan.start)){o.plan={start:d.plan.start};}
+  o.bm={};o.notes={};
+  function okCh(b,c){return BOOKS[b]&&c<BOOKS[b][2];}
+  for(k in (d.bm||{})){var m=/^(\d{1,2}):(\d{1,3}):(\d{1,3})$/.exec(k);if(m&&okCh(+m[1],+m[2])&&+m[3]>=1&&+m[3]<=krv()[+m[1]][+m[2]].length&&+d.bm[k]>0){o.bm[k]=+d.bm[k];}}
+  for(k in (d.notes||{})){var h=/^(\d{1,2}):(\d{1,3})$/.exec(k),y=d.notes[k];if(h&&okCh(+h[1],+h[2])&&y&&str(y.x,2000).trim()&&+y.t>0){o.notes[k]={x:str(y.x,2000),t:+y.t};}}
   o.cards.forEach(function(c){if(c.ph){var v=(d.photos||{})[ckey(c)];if(typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)){o.photos[ckey(c)]=v;}else{c.ph=0;}}});
   return o;
 }
@@ -1271,10 +1324,14 @@ function bkMerge(o){
   var sv={};S.saved.forEach(function(c){sv[c.ref+c.q+c.day]=1;});o.saved.forEach(function(c){if(!sv[c.ref+c.q+c.day]){sv[c.ref+c.q+c.day]=1;S.saved.push(c);}});
   if(!S.log){S.log={};}for(k in o.log){if(!S.log[k]){S.log[k]=1;m++;}}
   for(k in o.read){S.read[k]=true;}
+  var e=0;
+  for(k in o.bm){if(!S.bm[k]){S.bm[k]=o.bm[k];e++;}}
+  // 같은 장에 서로 다른 기록이 있으면 둘 다 남긴다
+  for(k in o.notes){var z=S.notes[k];if(!z){S.notes[k]=o.notes[k];e++;}else if(z.x.indexOf(o.notes[k].x.trim())<0){if(o.notes[k].x.indexOf(z.x.trim())>=0){z.x=o.notes[k].x;}else{z.x+='\n\n'+o.notes[k].x;}z.t=Math.max(z.t,o.notes[k].t);e++;}}
   if(!S.plan&&o.plan){S.plan=o.plan;}
   if(!S.name&&o.name){S.name=o.name;}
   if(!S.line.trim()){S.cref=null;}
-  return [n,m];
+  return [n,m,e];
 }
 function screenCards(){
   var has=S.cards.some(function(c){return c.k===CURK;}),list=S.cards.slice(0,cardN),left=S.cards.length-list.length;
@@ -1304,14 +1361,14 @@ function sheetHtml(){
   }else if(S.sheet==='bkready'){
     inner='<h2>백업 파일이 준비됐어요</h2><p class="note-s" style="margin:0">아래 버튼을 누른 뒤 ‘파일에 저장’이나 카카오톡 ‘나와의 채팅’을 고르면 돼요.</p><button class="btn" data-a="bksave" data-k="bksave">파일로 저장</button><button class="btn quiet" data-a="closeSheet" data-k="close">취소</button>';
   }else if(S.sheet==='import'&&IMP){
-    inner='<h2>이 기록을 불러올까요?</h2><p class="note-s" style="margin:0 0 6px">'+(IMP.at?IMP.at.replace(/-0?/g,'.')+'에 만든 백업이에요. ':'')+'묵상 카드 <b>'+IMP.cards.length+'장</b>, 묵상한 날 <b>'+Object.keys(IMP.log).length+'일</b>, 통독 <b>'+Object.keys(IMP.read).length+'장</b>이 들어 있어요.</p>'+
+    inner='<h2>이 기록을 불러올까요?</h2><p class="note-s" style="margin:0 0 6px">'+(IMP.at?IMP.at.replace(/-0?/g,'.')+'에 만든 백업이에요. ':'')+'묵상 카드 <b>'+IMP.cards.length+'장</b>, 묵상한 날 <b>'+Object.keys(IMP.log).length+'일</b>, 통독 <b>'+Object.keys(IMP.read).length+'장</b>, 북마크 <b>'+Object.keys(IMP.bm).length+'개</b>, 장별 기록 <b>'+Object.keys(IMP.notes).length+'개</b>가 들어 있어요.</p>'+
       '<p class="note-s" style="margin:0">지금 폰에 있는 기록은 지워지지 않고, 없는 것만 더해져요.</p><button class="btn" data-a="bkdo" data-k="bkdo">불러오기</button><button class="btn quiet" data-a="closeSheet" data-k="close">취소</button>';
   }else if(S.sheet==='reset'){
-    inner='<h2>통독을 처음부터 다시 시작할까요?</h2><p class="note-s" style="margin:0 0 14px">지금까지 읽은 <b>'+readTotal()+'장</b>의 기록이 모두 지워지고, 창세기 1장부터 다시 시작해요. 지운 기록은 되돌릴 수 없어요.</p>'+
+    inner='<h2>통독을 처음부터 다시 시작할까요?</h2><p class="note-s" style="margin:0 0 14px">지금까지 읽은 <b>'+readTotal()+'장</b>의 기록이 모두 지워지고, 창세기 1장부터 다시 시작해요. 지운 기록은 되돌릴 수 없어요. 북마크와 장별 기록은 그대로 남아요.</p>'+
       '<button class="btn" data-a="planreset" data-k="planreset">지우고 처음부터 다시 시작</button><button class="btn quiet" data-a="closeSheet" data-k="close">취소</button>';
   }else{
     var sc=sheetCard();
-    inner='<h2>'+(/^card:u/.test(S.sheet)?'성경에서 만든 카드':sc.k===CURK?'오늘의 카드':esc(sc.day)+'의 카드')+'</h2><div class="card-wrap">'+cardHtml(sc)+'</div><button class="btn quiet" data-a="saveold" data-k="saveold"><i class="ti ti-download" aria-hidden="true"></i>이미지로 저장 · 공유</button><button class="btn" data-a="closeSheet" data-k="close">닫기</button>';
+    inner='<h2>'+(/^card:u/.test(S.sheet)?'성경에서 만든 카드':sc.k===CURK?'오늘의 카드':esc(sc.day)+'의 카드')+'</h2><div class="card-wrap">'+cardHtml(sc)+'</div>'+(sc.feel&&sc.feel!==MORE?'<p class="my-res"><small>나의 다짐</small>'+esc(sc.feel)+'</p>':'')+'<button class="btn quiet" data-a="saveold" data-k="saveold"><i class="ti ti-download" aria-hidden="true"></i>이미지로 저장 · 공유</button><button class="btn" data-a="closeSheet" data-k="close">닫기</button>';
   }
   return '<div class="scrim" data-a="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="알림창">'+inner+'</div>';
 }
@@ -1473,12 +1530,23 @@ function act(a,d){
   else if(a==='bkexport'){toast('백업 파일을 만들고 있어요');bkBuild(function(t){BKB=new Blob([t],{type:'text/plain'});BKF=null;try{BKF=new File([t],'오늘한줄-백업-'+CURK+'.txt',{type:'text/plain'});}catch(e){}bkSave();});}
   else if(a==='bksave'){bkSave();}
   else if(a==='bkimport'){var bf=document.getElementById('bkfile');if(bf){bf.click();}}
-  else if(a==='bkdo'){if(IMP){var mr=bkMerge(IMP);IMP=null;S.sheet=null;render();toast(mr[0]||mr[1]?'묵상 카드 '+mr[0]+'장, 묵상한 날 '+mr[1]+'일을 더했어요':'이미 모두 있는 기록이에요');}}
+  else if(a==='bkdo'){if(IMP){var mr=bkMerge(IMP);IMP=null;S.sheet=null;render();toast(mr[0]||mr[1]||mr[2]?'묵상 카드 '+mr[0]+'장, 묵상한 날 '+mr[1]+'일, 북마크·기록 '+mr[2]+'개를 더했어요':'이미 모두 있는 기록이에요');}}
   else if(a==='morecards'){cardN+=20;render();}
   else if(a==='viewcard'){S.sheet='card:'+d.v;render();}
   else if(a==='closeSheet'){S.sheet=null;render();}
   else if(a==='copy'){copyText();}
   else if(a==='vsel'){var n=+d.v,ix=S.sel.indexOf(n),on=ix<0;if(on){S.sel.push(n);}else{S.sel.splice(ix,1);}render();if(on){var te=root.querySelector('[data-k="rv'+n+'"] .t');if(te){te.classList.add('sweep');}}}
+  else if(a==='vmark'){
+    var off=selMarked(),now=Date.now(),cnt=S.sel.length;
+    S.sel.forEach(function(n){var mk=S.bk+':'+S.chp+':'+n;if(off){delete S.bm[mk];}else if(!S.bm[mk]){S.bm[mk]=now;}});
+    S.sel=[];render();toast(off?'북마크를 풀었어요':cnt+'절을 북마크했어요. 통독 탭에 모여요');
+  }
+  else if(a==='moremarks'){markN+=10;render();}
+  else if(a==='openmark'){
+    var g3=+d.v,first;S.bk=CH[g3][0];S.chp=CH[g3][1]-1;S.sel=[];S.pick=null;S.tab='bible';render();
+    markList().forEach(function(o){if(o.b===S.bk&&o.c===S.chp){first=o.vs[0];}});
+    var to=root.querySelector(first?'[data-k="rv'+first+'"]':'.chnote');if(to&&to.scrollIntoView){to.scrollIntoView({block:first?'center':'end'});}
+  }
   else if(a==='vclear'){S.sel=[];render();}
   else if(a==='vcopy'){var t=selText();copyRaw(t.text+'\n— '+t.ref+' (개역한글)');}
   else if(a==='vcard'){var t2=selText();if(t2.text.length>140){toast('카드는 140자 이내가 보기 좋아요. 절을 줄여 주세요');}else{S.saved.unshift({dk:dayIdx(),tpl:S.tpl,q:esc(t2.text),ref:t2.ref+' · '+PASSAGE.ver,line:'',name:'',day:cardDay()});S.sel=[];render();toast('카드 탭에 저장했어요');}}
@@ -1537,6 +1605,14 @@ root.addEventListener('input',function(e){
     var ob=root.querySelector('.ownbox');if(ob){ob.classList.toggle('on',isOwn());}
     var cq=root.querySelector('.c4 .c-quote');if(cq){cq.innerHTML=isOwn()?ownHtml():quoteHtml(quoteVerse());}
     var cr=root.querySelector('.c4 .c-ref');if(cr){cr.textContent=refN(isOwn()?rangeOf():quoteVerse().n)+' · '+PASSAGE.ver;}
+    snap();
+  }else if(t.id==='ownres'){
+    S.feel=t.value.trim()?t.value:null;t.classList.toggle('on',!!ownRes());
+    root.querySelectorAll('.c3 [data-a="feel"]').forEach(function(b){b.setAttribute('aria-pressed',String(RES[+b.dataset.v]===S.feel));});
+    var pr=root.querySelector('.prayer');if(pr){pr.innerHTML=prayerHtml();}
+    snap();
+  }else if(t.id==='chnote'){
+    var nk=S.bk+':'+S.chp;if(t.value.trim()){S.notes[nk]={x:t.value,t:Date.now()};}else{delete S.notes[nk];}
     snap();
   }else if(t.id==='nm'){
     S.name=t.value;
