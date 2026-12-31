@@ -2258,7 +2258,7 @@ function lookBack(){
 var IMP=null,BKF=null,BKB=null;
 function daysSince(k){var a=/^(\d+)-(\d+)-(\d+)$/.exec(k||'');return a?Math.round((CURD-new Date(+a[1],+a[2]-1,+a[3]))/86400000):-1;}
 // ---- 매일 알림: 폰 캘린더에 날마다 되풀이되는 일정을 넣는다(아이폰은 alarm 폴더의 캘린더 파일, 안드로이드는 구글 캘린더)
-var APPV='35',ALT='07:00',IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var APPV='36',ALT='07:00',IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function altLab(t){var a=t.split(':'),h=+a[0];return (h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(a[1]==='00'?'':' 30분');}
 function alarmUrl(t){
   var k=t.replace(':','');
