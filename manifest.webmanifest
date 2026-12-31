@@ -1,6 +1,6 @@
 {
-  "name": "오늘한줄",
-  "short_name": "오늘한줄",
+  "name": "한 줄 큐티",
+  "short_name": "한 줄 큐티",
   "description": "말씀 한 단락, 묵상 한 줄",
   "lang": "ko",
   "start_url": "./",

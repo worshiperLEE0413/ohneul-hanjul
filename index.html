@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#FFD2A6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="오늘한줄">
+<meta name="apple-mobile-web-app-title" content="한 줄 큐티">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<title>오늘한줄</title>
+<title>한 줄 큐티</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
@@ -425,7 +425,7 @@ h1,h2,p{margin:0}
 .gnew b{margin-right:8px;padding:4px 10px;border-radius:99px;background:var(--cobalt);color:#fff;font-size:.86em}
 .gtips{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;font-size:calc(15px*var(--z,1));line-height:1.45;word-break:keep-all}.gtips li{display:flex;align-items:center;gap:12px}
 .gtips b{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:var(--cobalt)}
-.gtxt p:empty{display:none}.gp.g5 .inst{margin-top:16px;padding:12px 14px;font-size:calc(14px*min(var(--z,1),1.1))}
+.gtxt p:empty{display:none}.gp.g6 .inst{margin-top:16px;padding:12px 14px;font-size:calc(14px*min(var(--z,1),1.1))}
 .gp .inst{background:#fff}
 .gph{width:150px;height:270px;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 18px 40px -18px rgba(43,36,32,.35)}
 .gsl{height:100%}.gsl>div{height:100%;padding:0 22px;display:flex;flex-direction:column;justify-content:center;gap:11px}
@@ -454,8 +454,16 @@ h1,h2,p{margin:0}
 .gring circle{fill:none;stroke:#fff;stroke-width:11}.gring .a{stroke:var(--cobalt);stroke-linecap:round;stroke-dasharray:72 100}
 .on .gring .a{animation:gring 1.5s cubic-bezier(.3,.8,.3,1) .2s backwards}@keyframes gring{from{stroke-dasharray:0 100}}
 .gring p{margin:0;text-align:center;font-size:14px;line-height:1.6;color:var(--ink)}.gring p b{display:block;font-size:23px;letter-spacing:-.03em}
-@container gf (max-height:700px){.gart{--gs:.82}.gtxt h2{font-size:calc(28px*min(var(--z,1),1.12))}}
-@container gf (max-height:600px){.gart{--gs:.66}.gp{padding-top:56px}.gnext{margin-top:6px}.gtips{font-size:15px;gap:8px;margin-top:12px}.gp.g5 .inst{font-size:13px;margin-top:10px}.gtxt .gnew{font-size:14px}}
+.gp.g0{background:var(--paper)}.g0 .gart{justify-items:start}.g0 .gbox{transform-origin:0 50%}.g0 .gbox{height:240px;margin:-120px 0}
+.gdays{width:280px;display:grid;gap:20px}.gdays i{height:16px;border-radius:16px;transform-origin:0 50%}
+.gdays i:nth-child(1){width:74%}.gdays i:nth-child(2){width:92%}.gdays i:nth-child(3){width:58%}.gdays i:nth-child(4){width:84%}.gdays i:nth-child(5){width:100%}.gdays i:nth-child(6){width:66%}.gdays i:nth-child(7){width:40%}
+.on .gdays i{animation:gday .7s cubic-bezier(.3,.8,.3,1) backwards}@keyframes gday{from{transform:scaleX(0)}}
+.on .gdays i:nth-child(1){animation-delay:0.10s}.on .gdays i:nth-child(2){animation-delay:0.24s}.on .gdays i:nth-child(3){animation-delay:0.38s}.on .gdays i:nth-child(4){animation-delay:0.52s}.on .gdays i:nth-child(5){animation-delay:0.66s}.on .gdays i:nth-child(6){animation-delay:0.80s}.on .gdays i:nth-child(7){animation-delay:0.94s}
+.g0 .gtxt h2{font-family:var(--serif);font-size:calc(58px*min(var(--z,1),1.12));line-height:1.1;letter-spacing:-.06em}
+.g0 .gtxt h2+p{margin-top:14px;font-size:calc(19px*min(var(--z,1),1.12));font-weight:600;color:var(--cobalt)}
+.gtxt .gabout{margin-top:10px}
+@container gf (max-height:700px){.g0 .gart{--gs:.7}.gart{--gs:.82}.gtxt h2{font-size:calc(28px*min(var(--z,1),1.12))}}
+@container gf (max-height:600px){.g0 .gart{--gs:.58}.g0 .gtxt h2{font-size:48px}.gart{--gs:.66}.gp{padding-top:56px}.gnext{margin-top:6px}.gtips{font-size:15px;gap:8px;margin-top:12px}.gp.g6 .inst{font-size:13px;margin-top:10px}.gtxt .gnew{font-size:14px}}
 @media(max-width:340px){.c0 .kick-row .kicker{font-size:12px}}
 .intro .inst{margin:10px 0 0;padding:12px 14px;border-radius:16px;background:var(--cobalt-soft);font-size:calc(14px*var(--z,1));line-height:1.55;word-break:keep-all}.intro .inst b{display:block;color:var(--cobalt)}
 .keep .link-btn.quietb{padding:0;margin-top:2px;text-decoration:underline;text-underline-offset:4px}
@@ -1081,7 +1089,7 @@ function ownHtml(){
 function cardHtml(o){
   var bg=o.bg?' data-bg="1"':'',bst=o.bg?';background-image:url('+o.bg+');background-size:cover;background-position:center':'';
   return '<div class="cardbox"><div class="card" data-t="'+o.tpl+'"'+bg+' style="'+dayVars(o.dk===undefined?dayIdx():o.dk)+bst+'"><div class="card-in">'+
-    '<div class="c-top"><span>오늘한줄</span><span>'+esc(o.day)+'</span></div>'+
+    '<div class="c-top"><span>한 줄 큐티</span><span>'+esc(o.day)+'</span></div>'+
     '<p class="c-quote">'+o.q+'</p><p class="c-ref">'+esc(o.ref)+'</p>'+
     (o.line?'<p class="c-line">'+esc(o.line)+'</p>':'')+(o.name?'<p class="c-name">'+esc(o.name)+'</p>':'')+
     '</div></div></div>';
@@ -2243,7 +2251,7 @@ function bkSave(){
     navigator.share({files:[BKF]}).then(bkDone,function(e){if(e&&e.name==='AbortError'){return;}if(S.sheet!=='bkready'){S.sheet='bkready';render();}else{bkDownload();}});
   }else{bkDownload();}
 }
-function bkDownload(){var a=document.createElement('a');a.href=URL.createObjectURL(BKB);a.download='오늘한줄-백업-'+CURK+'.txt';document.body.appendChild(a);a.click();a.remove();bkDone();}
+function bkDownload(){var a=document.createElement('a');a.href=URL.createObjectURL(BKB);a.download='한줄큐티-백업-'+CURK+'.txt';document.body.appendChild(a);a.click();a.remove();bkDone();}
 function str(x,n){return typeof x==='string'?x.slice(0,n):'';}
 // 불러온 카드의 말씀 문구는 글자와 형광펜(mark)만 남긴다
 function cleanQ(q){var d=new DOMParser().parseFromString(str(q,2000),'text/html'),o='';d.body.childNodes.forEach(function(n){o+=n.nodeName==='MARK'?'<mark>'+esc(n.textContent)+'</mark>':n.nodeType===3?esc(n.textContent):'';});return o;}
@@ -2320,22 +2328,23 @@ function installHtml(){
     '<p class="inst"><b>홈 화면에 추가하면 앱처럼 쓸 수 있어요</b>오른쪽 위 점 세 개(⋮)를 누르고 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 고르세요.</p>';
 }
 // 사용 안내는 새 버전마다 한 번. 다음 버전에서는 GUIDE 숫자와 NEWS 문구를 함께 바꾼다
-var GUIDE=31,NEWS='성경 단어 풀이가 생겼어요';
+var GUIDE=33,NEWS='새 이름은 한 줄 큐티예요';
 function usedBefore(){return !!(S.seen||S.cards.length||S.saved.length||S.plan||Object.keys(S.log||{}).length||Object.keys(S.bm).length||Object.keys(S.notes).length);}
-var GP=6;
+var GP=7;
 function guideHtml(){
   var v=krv()[18][118][104].split(' '),f=S.seen===GUIDE,cut=Math.ceil(v.length/2);
-  var pg=function(n,art,t,d,extra){return '<section class="gp g'+n+(n===0?' on':'')+'" style="'+dayVars((dayIdx()+n)%7)+'"><div class="gart" aria-hidden="true"><div class="gbox">'+art+'</div></div><div class="gtxt"><h2>'+t+'</h2><p>'+d+'</p>'+(extra||'')+'</div>'+
-    (n<GP-1?'<button class="gnext" data-a="gnext" data-v="'+(n+1)+'" data-k="gn'+n+'"><i class="ti ti-chevron-up" aria-hidden="true"></i>'+(n?'다음':'위로 밀어 보세요')+'</button>':'<button class="btn gstart" data-a="closeSheet" data-k="gstart">'+(f?'닫기':'오늘 말씀 읽기')+'</button>')+'</section>';};
+  var pg=function(n,art,t,d,extra){return '<section class="gp g'+n+(n===0?' on':'')+'" style="'+dayVars((dayIdx()+Math.max(0,n-1))%7)+'"><div class="gart" aria-hidden="true"><div class="gbox">'+art+'</div></div><div class="gtxt"><h2>'+t+'</h2><p>'+d+'</p>'+(extra||'')+'</div>'+
+    (n<GP-1?'<button class="gnext" data-a="gnext" data-v="'+(n+1)+'" data-k="gn'+n+'"><i class="ti ti-chevron-up" aria-hidden="true"></i>'+(n?'다음':'위로 밀어 시작하기')+'</button>':'<button class="btn gstart" data-a="closeSheet" data-k="gstart">'+(f?'닫기':'오늘 말씀 읽기')+'</button>')+'</section>';};
   var bars='';for(var i=0;i<GP;i++){bars+='<i'+(i===0?' class="on"':'')+'></i>';}
   var cd=function(k){return '<div class="ucard" style="'+dayVars((dayIdx()+k)%7)+'"><b></b><b></b><s></s></div>';};
-  return '<div class="guide intro" role="dialog" aria-modal="true" aria-label="앱 사용 방법"><div class="gtop"><div class="gbars" aria-hidden="true">'+bars+'</div><button class="gskip" data-a="closeSheet" data-k="gskip">'+(f?'닫기':'건너뛰기')+'</button></div><div class="gfeed" tabindex="0" aria-label="사용 방법, 위로 밀어 넘기기">'+
-    pg(0,'<div class="gph"><div class="gsl"><div><b></b><b></b><b class="h"></b></div><div><b class="h"></b><em></em><b></b></div><div><u></u></div></div></div><span class="gtouch"></span>','위로 밀면<br>말씀이 이어져요','오늘 말씀부터 기도까지, 하루 5분이면 돼요.',!f&&usedBefore()?'<p class="gnew"><b>새 버전</b>'+NEWS+'</p>':'')+
-    pg(1,'<div class="gline"><small>오늘의 한 줄</small><p><span>오늘도 한 걸음만 비춰 주세요</span></p></div>','떠오른 마음을<br>한 줄만 적어요','잘 쓰지 않아도 괜찮아요. 내 말이면 충분해요.')+
-    pg(2,cd(5)+cd(6)+cd(2),'그 한 줄이<br>말씀카드가 돼요','카드 탭에 날마다 모이고, 친구에게 보낼 수도 있어요.')+
-    pg(3,'<div class="gver"><p>'+esc(v.slice(0,cut).join(' '))+' <mark>'+esc(v.slice(cut).join(' '))+'</mark></p><small>시편 119:105</small></div><div class="gmemo">내 길을 다 몰라도 괜찮다</div>','마음에 닿은 절에<br>형광펜을 그어요','성경 탭에서 절을 누르면 메모도 남기고, 어려운 단어의 뜻도 볼 수 있어요.')+
-    pg(4,'<div class="gring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="a" cx="60" cy="60" r="50" pathLength="100"/></svg><p><b>하루 3~4장</b>1년이면 성경 한 번</p></div>','통독까지,<br>나의 속도로','밀려도 괜찮아요. 남은 분량은 다시 나눌 수 있어요.')+
-    pg(5,'','이것만<br>기억해 주세요','','<ul class="gtips"><li><b>?</b>사용 방법 다시 보기</li><li><b>가</b>글자 크기 바꾸기</li><li><b><i class="ti ti-download"></i></b>기록은 이 폰에만 있어요. 카드 탭 맨 아래에서 가끔 백업해 주세요</li></ul>'+installHtml())+
+  return '<div class="guide intro" role="dialog" aria-modal="true" aria-label="앱 소개와 사용 방법"><div class="gtop"><div class="gbars" aria-hidden="true">'+bars+'</div><button class="gskip" data-a="closeSheet" data-k="gskip">'+(f?'닫기':'건너뛰기')+'</button></div><div class="gfeed" tabindex="0" aria-label="사용 방법, 위로 밀어 넘기기">'+
+    pg(0,'<div class="gdays">'+DAYC.map(function(d){return '<i style="background:'+d.mark+'"></i>';}).join('')+'</div>','한 줄 큐티','말씀 한 단락, 묵상 한 줄','<p class="gabout">매일 성경 말씀을 읽고, 마음에 남은 생각을 적어 간직하는 앱이에요.</p>'+(!f&&usedBefore()?'<p class="gnew"><b>새 버전</b>'+NEWS+'</p>':''))+
+    pg(1,'<div class="gph"><div class="gsl"><div><b></b><b></b><b class="h"></b></div><div><b class="h"></b><em></em><b></b></div><div><u></u></div></div></div><span class="gtouch"></span>','위로 밀면<br>말씀이 이어져요','오늘 말씀부터 기도까지, 하루 5분이면 돼요.')+
+    pg(2,'<div class="gline"><small>오늘의 한 줄</small><p><span>오늘도 한 걸음만 비춰 주세요</span></p></div>','떠오른 마음을<br>한 줄만 적어요','잘 쓰지 않아도 괜찮아요. 내 말이면 충분해요.')+
+    pg(3,cd(5)+cd(6)+cd(2),'그 한 줄이<br>말씀카드가 돼요','카드 탭에 날마다 모이고, 친구에게 보낼 수도 있어요.')+
+    pg(4,'<div class="gver"><p>'+esc(v.slice(0,cut).join(' '))+' <mark>'+esc(v.slice(cut).join(' '))+'</mark></p><small>시편 119:105</small></div><div class="gmemo">내 길을 다 몰라도 괜찮다</div>','마음에 닿은 절에<br>형광펜을 그어요','성경 탭에서 절을 누르면 메모도 남기고, 어려운 단어의 뜻도 볼 수 있어요.')+
+    pg(5,'<div class="gring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="a" cx="60" cy="60" r="50" pathLength="100"/></svg><p><b>하루 3~4장</b>1년이면 성경 한 번</p></div>','통독까지,<br>나의 속도로','밀려도 괜찮아요. 남은 분량은 다시 나눌 수 있어요.')+
+    pg(6,'','이것만<br>기억해 주세요','','<ul class="gtips"><li><b>?</b>사용 방법 다시 보기</li><li><b>가</b>글자 크기 바꾸기</li><li><b><i class="ti ti-download"></i></b>기록은 이 폰에만 있어요. 카드 탭 맨 아래에서 가끔 백업해 주세요</li></ul>'+installHtml())+
   '</div></div>';
 }
 function guidePage(f){
@@ -2470,7 +2479,7 @@ function saveCardImage(old){
     var pad=8*u,maxW=W-2*pad;
     // top row
     x.textBaseline='alphabetic';x.fillStyle=fg;x.globalAlpha=.85;x.font='600 '+(3.6*u)+'px '+sans;
-    x.textAlign='left';x.fillText('오늘한줄',pad,pad+3.6*u);x.textAlign='right';x.fillText(o.day,W-pad,pad+3.6*u);x.globalAlpha=1;x.textAlign='left';
+    x.textAlign='left';x.fillText('한 줄 큐티',pad,pad+3.6*u);x.textAlign='right';x.fillText(o.day,W-pad,pad+3.6*u);x.globalAlpha=1;x.textAlign='left';
     // quote tokens
     var tmp=document.createElement('div');tmp.innerHTML=o.q;var toks=[];
     tmp.childNodes.forEach(function(n){var isM=n.nodeName==='MARK',t=n.textContent;t.split(/(\s+)/).forEach(function(p){if(p===''){return;}toks.push({t:p,m:isM});});});
@@ -2501,9 +2510,9 @@ function saveCardImage(old){
     if(o.name){y+=5*u;x.fillStyle=fg;x.globalAlpha=.85;x.font=rs+'px '+sans;x.fillText(o.name,pad,y+rs);x.globalAlpha=1;}
     cv.toBlob(function(b){
       if(!b){toast('이미지를 만들지 못했어요');return;}
-      var f=null;try{f=new File([b],'오늘한줄-카드.png',{type:'image/png'});}catch(e){}
+      var f=null;try{f=new File([b],'한줄큐티-카드.png',{type:'image/png'});}catch(e){}
       if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){navigator.share({files:[f]}).catch(function(){});return;}
-      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='오늘한줄-카드.png';document.body.appendChild(a);a.click();a.remove();toast('이미지를 저장했어요');
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='한줄큐티-카드.png';document.body.appendChild(a);a.click();a.remove();toast('이미지를 저장했어요');
     },'image/png');
   });
 }
@@ -2532,7 +2541,7 @@ function act(a,d){
   else if(a==='share'){S.sheet='share';render();}
   else if(a==='fsopen'){S.sheet='fs';render();}
   else if(a==='fsset'){var wi=S.idx;S.fs=+d.v;render();goCard(wi,false);}
-  else if(a==='bkexport'){toast('백업 파일을 만들고 있어요');bkBuild(function(t){BKB=new Blob([t],{type:'text/plain'});BKF=null;try{BKF=new File([t],'오늘한줄-백업-'+CURK+'.txt',{type:'text/plain'});}catch(e){}bkSave();});}
+  else if(a==='bkexport'){toast('백업 파일을 만들고 있어요');bkBuild(function(t){BKB=new Blob([t],{type:'text/plain'});BKF=null;try{BKF=new File([t],'한줄큐티-백업-'+CURK+'.txt',{type:'text/plain'});}catch(e){}bkSave();});}
   else if(a==='bksave'){bkSave();}
   else if(a==='bkimport'){var bf=document.getElementById('bkfile');if(bf){bf.click();}}
   else if(a==='bkdo'){if(IMP){var mr=bkMerge(IMP);IMP=null;S.sheet=null;render();toast(mr[0]||mr[1]||mr[2]?'묵상 카드 '+mr[0]+'장, 묵상한 날 '+mr[1]+'일, 북마크·메모 '+mr[2]+'개를 더했어요':'이미 모두 있는 기록이에요');}}
@@ -2609,7 +2618,7 @@ root.addEventListener('change',function(e){
   var t=e.target;
   if(t&&t.id==='bkfile'&&t.files&&t.files[0]){
     var fr=new FileReader();
-    fr.onload=function(){IMP=bkRead(String(fr.result));if(!IMP){render();toast('오늘한줄 백업 파일이 아니에요. 다른 파일을 골라 주세요');return;}S.sheet='import';render();};
+    fr.onload=function(){IMP=bkRead(String(fr.result));if(!IMP){render();toast('한 줄 큐티 백업 파일이 아니에요. 다른 파일을 골라 주세요');return;}S.sheet='import';render();};
     fr.onerror=function(){toast('파일을 읽지 못했어요');};
     fr.readAsText(t.files[0]);return;
   }
