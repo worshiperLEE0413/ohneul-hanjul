@@ -41,7 +41,7 @@ h1,h2,p{margin:0}
 @media(max-width:500px){.phone{width:100%;height:100%;border-radius:0;box-shadow:none}}
 .view{flex:1;min-height:0}
 .scroller{overflow-y:auto;overscroll-behavior:contain}
-.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px 10px}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px 10px}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;color:var(--mute);font-size:12px;font-weight:500;min-height:54px;text-align:center}
 .tab i{font-size:22px}
 .tab[aria-current="page"]{color:var(--cobalt);font-weight:600}
@@ -274,7 +274,7 @@ h1,h2,p{margin:0}
 .btn,.chip,.link-btn{transition:transform .12s ease-out,background-color .15s}
 .chip{border-width:1px}
 .tab{position:relative;gap:3px}
-.tab i{padding:3px 16px;border-radius:999px;transition:background-color .2s}
+.tab i{padding:3px 15px;border-radius:999px;transition:background-color .2s}
 .tab[aria-current="page"] i{background:var(--cobalt-soft)}
 .tab[aria-current="page"]{font-weight:700}
 .rv[aria-pressed="true"] .t{background-image:linear-gradient(var(--mark),var(--mark));background-repeat:no-repeat;background-size:100% 100%;background-color:transparent}
@@ -368,7 +368,7 @@ h1,h2,p{margin:0}
 .back-l{display:block;font-family:var(--hand);font-size:calc(24px*var(--z,1));line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;margin:2px 0}
 .keep{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 16px 28px}
 .keep-1{margin-top:12px}.keep-1 .link-btn.o{background:none;color:var(--cobalt);border:1.5px solid var(--cobalt)}
-.keep+.keep{margin-top:-16px}
+.keep+.keep{margin-top:-14px}.more .page-h{padding-bottom:18px}.more .keep{padding:18px;word-break:keep-all}.more .keep h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:calc(17px*var(--z,1))}.more .keep h2 i{color:var(--cobalt);font-size:calc(20px*var(--z,1))}
 .sheet .chips+.sr-only+.memo-ta{margin-top:12px}
 .al-l{display:block;margin:16px 0 8px;font-weight:600;font-size:calc(15px*var(--z,1))}
 .al-s{width:100%;min-height:54px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:calc(17px*var(--z,1))}
@@ -432,7 +432,7 @@ h1,h2,p{margin:0}
 .gnew b{margin-right:8px;padding:4px 10px;border-radius:99px;background:var(--cobalt);color:#fff;font-size:.86em}
 .gtips{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;font-size:calc(15px*var(--z,1));line-height:1.45;word-break:keep-all}.gtips li{display:flex;align-items:center;gap:12px}
 .gtips b{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:var(--cobalt)}
-.gtxt p:empty{display:none}.gp.g6 .inst{margin-top:16px;padding:12px 14px;font-size:calc(14px*min(var(--z,1),1.1))}
+.gtxt p:empty{display:none}.gp.g7 .inst{margin-top:16px;padding:12px 14px;font-size:calc(14px*min(var(--z,1),1.1))}
 .gp .inst{background:#fff}
 .gph{width:150px;height:270px;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 18px 40px -18px rgba(43,36,32,.35)}
 .gsl{height:100%}.gsl>div{height:100%;padding:0 22px;display:flex;flex-direction:column;justify-content:center;gap:11px}
@@ -461,6 +461,12 @@ h1,h2,p{margin:0}
 .gring circle{fill:none;stroke:#fff;stroke-width:11}.gring .a{stroke:var(--cobalt);stroke-linecap:round;stroke-dasharray:72 100}
 .on .gring .a{animation:gring 1.5s cubic-bezier(.3,.8,.3,1) .2s backwards}@keyframes gring{from{stroke-dasharray:0 100}}
 .gring p{margin:0;text-align:center;font-size:14px;line-height:1.6;color:var(--ink)}.gring p b{display:block;font-size:23px;letter-spacing:-.03em}
+.g6 .gbox{height:230px;margin:-115px 0}
+.gclock{position:absolute;top:18px;font-size:64px;font-weight:300;letter-spacing:-.03em;color:var(--ink)}
+.gnoti{position:absolute;top:128px;width:280px;padding:16px 18px;border-radius:20px;background:#fff;box-shadow:0 18px 40px -18px rgba(43,36,32,.4);display:grid;grid-template-columns:1fr auto;gap:4px 8px}
+.gnoti b{font-size:16px}.gnoti small{font-size:13px;color:var(--mute)}.gnoti p{grid-column:1/3;margin:0;font-size:14.5px;line-height:1.5;word-break:keep-all}
+.on .gnoti{animation:gnoti .7s cubic-bezier(.2,1.2,.3,1) .5s backwards}@keyframes gnoti{from{transform:translateY(-46px) scale(.9);opacity:0}}
+.galm{margin-top:14px;min-height:48px;padding:0 20px;border-radius:99px;background:var(--cobalt);color:#fff;font-weight:600;font-size:calc(15px*min(var(--z,1),1.16))}
 .gp.g0{background:var(--paper)}.g0 .gart{justify-items:start}.g0 .gbox{transform-origin:0 50%}.g0 .gbox{height:240px;margin:-120px 0}
 .gdays{width:280px;display:grid;gap:20px}.gdays i{height:16px;border-radius:16px;transform-origin:0 50%}
 .gdays i:nth-child(1){width:74%}.gdays i:nth-child(2){width:92%}.gdays i:nth-child(3){width:58%}.gdays i:nth-child(4){width:84%}.gdays i:nth-child(5){width:100%}.gdays i:nth-child(6){width:66%}.gdays i:nth-child(7){width:40%}
@@ -470,7 +476,7 @@ h1,h2,p{margin:0}
 .g0 .gtxt h2+p{margin-top:14px;font-size:calc(19px*min(var(--z,1),1.12));font-weight:600;color:var(--cobalt)}
 .gtxt .gabout{margin-top:10px}
 @container gf (max-height:700px){.g0 .gart{--gs:.7}.gart{--gs:.82}.gtxt h2{font-size:calc(28px*min(var(--z,1),1.12))}}
-@container gf (max-height:600px){.g0 .gart{--gs:.58}.g0 .gtxt h2{font-size:48px}.gart{--gs:.66}.gp{padding-top:56px}.gnext{margin-top:6px}.gtips{font-size:15px;gap:8px;margin-top:12px}.gp.g6 .inst{font-size:13px;margin-top:10px}.gtxt .gnew{font-size:14px}}
+@container gf (max-height:600px){.g0 .gart{--gs:.58}.g0 .gtxt h2{font-size:48px}.gart{--gs:.66}.gp{padding-top:56px}.gnext{margin-top:6px}.gtips{font-size:15px;gap:8px;margin-top:12px}.gp.g7 .inst{font-size:13px;margin-top:10px}.gtxt .gnew{font-size:14px}}
 @media(max-width:340px){.c0 .kick-row .kicker{font-size:12px}}
 .intro .inst{margin:10px 0 0;padding:12px 14px;border-radius:16px;background:var(--cobalt-soft);font-size:calc(14px*var(--z,1));line-height:1.55;word-break:keep-all}.intro .inst b{display:block;color:var(--cobalt)}
 .keep .link-btn.quietb{padding:0;margin-top:2px;text-decoration:underline;text-underline-offset:4px}
@@ -986,7 +992,7 @@ function applyTheme(){
   ph.setAttribute('data-fs',S.fs||0);ph.style.setProperty('--pastel',d.pastel);ph.style.setProperty('--cobalt-soft',d.soft);ph.style.setProperty('--cobalt',d.acc);ph.style.setProperty('--mark',d.mark);
   var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d.pastel);}
 }
-var TABS=[['today','오늘','ti-sun'],['bible','성경','ti-book'],['read','통독','ti-calendar-check'],['cards','카드','ti-photo']];
+var TABS=[['today','오늘','ti-sun'],['bible','성경','ti-book'],['read','통독','ti-calendar-check'],['cards','카드','ti-photo'],['more','더보기','ti-dots']];
 var ENC=[
 '새 달의 첫날이에요. 오늘 한 줄로 가볍게 시작해 봐요.',
 '많이 읽지 않아도 괜찮아요. 한 구절이 마음에 남으면 충분해요.',
@@ -2252,7 +2258,7 @@ function lookBack(){
 var IMP=null,BKF=null,BKB=null;
 function daysSince(k){var a=/^(\d+)-(\d+)-(\d+)$/.exec(k||'');return a?Math.round((CURD-new Date(+a[1],+a[2]-1,+a[3]))/86400000):-1;}
 // ---- 매일 알림: 폰 캘린더에 날마다 되풀이되는 일정을 넣는다(아이폰은 alarm 폴더의 캘린더 파일, 안드로이드는 구글 캘린더)
-var APPV='34',ALT='07:00',IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var APPV='35',ALT='07:00',IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function altLab(t){var a=t.split(':'),h=+a[0];return (h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(a[1]==='00'?'':' 30분');}
 function alarmUrl(t){
   var k=t.replace(':','');
@@ -2267,8 +2273,10 @@ function alarmSheet(){
     '<p class="note-s al-h">'+(IOS?'<b>1.</b> 캘린더가 열리면 <b>구독</b>을 눌러 주세요.<br><b>2.</b> ‘알림 제거’가 보이면 꺼 두세요.<br>그만 받고 싶으면 캘린더 앱 아래 ‘캘린더’에서 ‘한 줄 큐티’를 지우면 돼요.':'<b>1.</b> 캘린더가 열리면 <b>저장</b>을 눌러 주세요.<br><b>2.</b> 저장하기 전에 알림이 ‘정각’인지 봐 주세요.<br>그만 받고 싶으면 캘린더에서 ‘한 줄 큐티’를 지우면 돼요.')+'</p><button class="btn quiet" data-a="closeSheet" data-k="close">닫기</button>';
 }
 function alarmHtml(){
-  return '<section class="keep"><h2>매일 알림</h2><p class="note-s" style="margin:0">'+(S.al?'<b>'+altLab(S.al)+'</b>로 골랐어요. 시간을 바꾸려면 캘린더에 넣어 둔 것을 먼저 지워 주세요.':'깜빡 잊는 날이 없도록, 좋아하는 시간에 알려 드려요.')+'</p><div class="keep-1"><button class="link-btn'+(S.al?' o':'')+'" data-a="alopen" data-k="alopen">'+(S.al?'시간 바꾸기':'알림 시간 고르기')+'</button></div></section>';
+  return '<section class="keep"><h2><i class="ti ti-bell" aria-hidden="true"></i>매일 알림</h2><p class="note-s" style="margin:0">'+(S.al?'<b>'+altLab(S.al)+'</b>로 골랐어요. 시간을 바꾸려면 캘린더에 넣어 둔 것을 먼저 지워 주세요.':'깜빡 잊는 날이 없도록, 좋아하는 시간에 알려 드려요.')+'</p><div class="keep-1"><button class="link-btn'+(S.al?' o':'')+'" data-a="alopen" data-k="alopen">'+(S.al?'시간 바꾸기':'알림 시간 고르기')+'</button></div></section>';
 }
+// 사용 안내에서 열었으면 안내의 다음 장으로 돌아간다
+function alarmEnd(){if(S.sheet!=='alarm'){return;}var g=ALBACK;ALBACK=false;S.sheet=g?'intro':null;render();if(g){var f=root.querySelector('.gfeed');if(f){f.style.scrollBehavior='auto';f.scrollTop=f.clientHeight*(GP-1);guidePage(f);}}}
 function alarmTip(){return PWA&&!S.al&&recInfo().total>0?'<button class="remind" data-a="alopen" data-k="altip">내일도 잊지 않게 <b>매일 알림 받기</b></button>':'';}
 // ---- 의견 보내기: 적은 글을 공유 창(카카오톡 등)이나 복사로 전한다. 서버로 보내지 않는다
 var FB={k:0,x:'',at:''},FBK=['불편해요','오류 같아요','좋았어요','이런 게 있으면'];
@@ -2282,12 +2290,12 @@ function fbSheet(){
     '<label class="sr-only" for="fbta">의견</label><textarea id="fbta" class="memo-ta" maxlength="500" placeholder="어디에서 무엇이 불편했는지 편하게 적어 주세요">'+esc(FB.x)+'</textarea>'+
     '<button class="btn" data-a="fbsend" data-k="fbsend"'+(ok?'':' disabled')+'>보내기</button><p class="note-s" style="margin-top:8px">카카오톡에서 앱을 소개해 준 분을 골라 보내 주세요. 앱 버전과 폰 종류만 함께 적히고, 묵상 글은 보내지지 않아요.</p><button class="btn quiet" data-a="closeSheet" data-k="close">닫기</button>';
 }
-function fbHtml(){return '<section class="keep"><h2>의견 보내기</h2><p class="note-s" style="margin:0">불편한 점, 좋았던 점을 한 줄로 알려 주세요. 앱을 다듬는 데 큰 도움이 돼요.</p><div class="keep-1"><button class="link-btn o" data-a="fbopen" data-k="fbopen">의견 적기</button></div></section>';}
+function fbHtml(){return '<section class="keep"><h2><i class="ti ti-message" aria-hidden="true"></i>의견 보내기</h2><p class="note-s" style="margin:0">불편한 점, 좋았던 점을 한 줄로 알려 주세요. 앱을 다듬는 데 큰 도움이 돼요.</p><div class="keep-1"><button class="link-btn o" data-a="fbopen" data-k="fbopen">의견 적기</button></div></section>';}
 function keepHtml(){
   var n=daysSince(S.bkAt);
-  return '<section class="keep"><h2>기록 백업</h2><p class="note-s" style="margin:0">묵상은 이 폰 안에만 저장돼요. 파일로 백업해 두면 폰을 바꾸거나 앱을 지워도 다시 불러올 수 있어요.</p>'+
+  return '<section class="keep"><h2><i class="ti ti-download" aria-hidden="true"></i>기록 백업</h2><p class="note-s" style="margin:0">묵상은 이 폰 안에만 저장돼요. 파일로 백업해 두면 폰을 바꾸거나 앱을 지워도 다시 불러올 수 있어요.</p>'+
     '<div class="keep-b"><button class="link-btn" data-a="bkexport" data-k="bkexport"><i class="ti ti-upload" aria-hidden="true"></i>백업하기</button><button class="link-btn o" data-a="bkimport" data-k="bkimport"><i class="ti ti-download" aria-hidden="true"></i>불러오기</button></div>'+
-    '<p class="note-s">'+(n<0?'아직 백업한 적이 없어요.':n===0?'오늘 백업했어요.':'마지막 백업: '+n+'일 전')+'</p><button class="link-btn quietb" data-a="intro" data-k="intro">앱 사용 방법 보기</button><input id="bkfile" type="file" hidden></section>';
+    '<p class="note-s">'+(n<0?'아직 백업한 적이 없어요.':n===0?'오늘 백업했어요.':'마지막 백업: '+n+'일 전')+'</p><input id="bkfile" type="file" hidden></section>';
 }
 function remindHtml(){
   var n=daysSince(S.bkAt),since=S.cards.filter(function(c){return !S.bkAt||c.k>S.bkAt;}).length;
@@ -2368,8 +2376,10 @@ function screenCards(){
   return '<main class="view scroller"><header class="page-h"><h1>내 말씀카드</h1><p>한 줄 묵상이 카드로 모여요</p></header>'+remindHtml()+alarmTip()+recHtml()+lookBack()+weekStrip()+'<div class="grid2">'+empty+
     list.map(function(c,i){return '<button class="gcard" data-a="viewcard" data-v="d'+i+'" data-k="c-d'+i+'">'+cardHtml(cardView(c))+'<span class="meta">'+(c.k===CURK?'오늘':esc(c.day))+(c.pr?' · '+esc(c.pr):'')+'</span></button>';}).join('')+
     (left?'':S.saved.map(function(c,i){return '<button class="gcard" data-a="viewcard" data-v="u'+i+'" data-k="c-u'+i+'">'+cardHtml(c)+'<span class="meta">'+esc(c.ref)+'</span></button>';}).join(''))+
-    '</div>'+(left?'<div style="padding:0 16px 24px"><button class="btn quiet" data-a="morecards" data-k="morecards">지난 카드 더 보기 ('+left+')</button></div>':'')+alarmHtml()+fbHtml()+keepHtml()+'</main>';
+    '</div>'+(left?'<div style="padding:0 16px 24px"><button class="btn quiet" data-a="morecards" data-k="morecards">지난 카드 더 보기 ('+left+')</button></div>':'')+'</main>';
 }
+// 더보기: 알림·의견·백업만 모아 둔다
+function screenMore(){return '<main class="view scroller more"><header class="page-h"><h1>더보기</h1><p>알림, 의견, 백업을 여기에 모았어요</p></header>'+alarmHtml()+fbHtml()+keepHtml()+'</main>';}
 function tabsHtml(){
   return '<nav class="tabs" aria-label="주 메뉴">'+TABS.map(function(t){
     return '<button class="tab" data-a="tab" data-v="'+t[0]+'" data-k="tab-'+t[0]+'"'+(S.tab===t[0]?' aria-current="page"':'')+'><i class="ti '+t[2]+'" aria-hidden="true"></i><span>'+t[1]+'</span></button>';
@@ -2385,9 +2395,9 @@ function installHtml(){
     '<p class="inst"><b>홈 화면에 추가하면 앱처럼 쓸 수 있어요</b>오른쪽 위 점 세 개(⋮)를 누르고 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 고르세요.</p>';
 }
 // 사용 안내는 새 버전마다 한 번. 다음 버전에서는 GUIDE 숫자와 NEWS 문구를 함께 바꾼다
-var GUIDE=34,NEWS='매일 알림을 받을 수 있어요';
+var GUIDE=35,NEWS='알림·백업은 더보기에 있어요';
 function usedBefore(){return !!(S.seen||S.cards.length||S.saved.length||S.plan||Object.keys(S.log||{}).length||Object.keys(S.bm).length||Object.keys(S.notes).length);}
-var GP=7;
+var GP=8,ALBACK=false;
 function guideHtml(){
   var v=krv()[18][118][104].split(' '),f=S.seen===GUIDE,cut=Math.ceil(v.length/2);
   var pg=function(n,art,t,d,extra){return '<section class="gp g'+n+(n===0?' on':'')+'" style="'+dayVars((dayIdx()+Math.max(0,n-1))%7)+'"><div class="gart" aria-hidden="true"><div class="gbox">'+art+'</div></div><div class="gtxt"><h2>'+t+'</h2><p>'+d+'</p>'+(extra||'')+'</div>'+
@@ -2401,7 +2411,8 @@ function guideHtml(){
     pg(3,cd(5)+cd(6)+cd(2),'그 한 줄이<br>말씀카드가 돼요','카드 탭에 날마다 모이고, 친구에게 보낼 수도 있어요.')+
     pg(4,'<div class="gver"><p>'+esc(v.slice(0,cut).join(' '))+' <mark>'+esc(v.slice(cut).join(' '))+'</mark></p><small>시편 119:105</small></div><div class="gmemo">내 길을 다 몰라도 괜찮다</div>','마음에 닿은 절에<br>형광펜을 그어요','성경 탭에서 절을 누르면 메모도 남기고, 어려운 단어의 뜻도 볼 수 있어요.')+
     pg(5,'<div class="gring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="a" cx="60" cy="60" r="50" pathLength="100"/></svg><p><b>하루 3~4장</b>1년이면 성경 한 번</p></div>','통독까지,<br>나의 속도로','밀려도 괜찮아요. 남은 분량은 다시 나눌 수 있어요.')+
-    pg(6,'','이것만<br>기억해 주세요','','<ul class="gtips"><li><b>?</b>사용 방법 다시 보기</li><li><b>가</b>글자 크기 바꾸기</li><li><b><i class="ti ti-download"></i></b>기록은 이 폰에만 있어요. 카드 탭 아래에서 백업하고, 매일 알림도 받아 보세요</li></ul>'+installHtml())+
+    pg(6,'<div class="gclock">7:00</div><div class="gnoti"><b>한 줄 큐티</b><small>지금</small><p>오늘 말씀 앞에 5분, 한 줄이면 충분해요.</p></div>','잊지 않게<br>매일 알려 드려요',S.al?altLab(S.al)+'로 골라 두었어요. 더보기 탭에서 바꿀 수 있어요.':'좋아하는 시간을 고르면 폰 캘린더가 날마다 알려 줘요. 더보기 탭에서도 고를 수 있어요.',S.al?'':'<button class="galm" data-a="alguide" data-k="alguide">알림 시간 고르기</button>')+
+    pg(7,'','이것만<br>기억해 주세요','','<ul class="gtips"><li><b>?</b>사용 방법 다시 보기</li><li><b>가</b>글자 크기 바꾸기</li><li><b><i class="ti ti-download"></i></b>기록은 이 폰에만 있어요. 더보기 탭에서 가끔 백업해 주세요</li></ul>'+installHtml())+
   '</div></div>';
 }
 function guidePage(f){
@@ -2486,7 +2497,7 @@ function render(){setPassage();syncDraft();
   var sc=root.querySelector('.scroller'),st=sc?sc.scrollTop:0,prev=root.getAttribute('data-key');
   var fd=root.querySelector('.feed'),ft=fd?fd.scrollTop:null;
   var key=S.tab+':'+(S.sheet||'')+(S.tab==='bible'?':'+S.bk+':'+S.chp+':'+(S.pick?S.pick.step+(S.pick.bk===undefined?'':S.pick.bk):''):'');
-  var main=S.tab==='today'?screenToday():S.tab==='bible'?screenBible():S.tab==='read'?screenRead():screenCards();
+  var main=S.tab==='today'?screenToday():S.tab==='bible'?screenBible():S.tab==='read'?screenRead():S.tab==='more'?screenMore():screenCards();
   root.innerHTML=main+tabsHtml()+sheetHtml();
   applyTheme();
   root.setAttribute('data-key',key);
@@ -2602,8 +2613,9 @@ function act(a,d){
   else if(a==='share'){S.sheet='share';render();}
   else if(a==='fsopen'){S.sheet='fs';render();}
   else if(a==='fsset'){var wi=S.idx;S.fs=+d.v;render();goCard(wi,false);}
+  else if(a==='alguide'){ALBACK=true;S.sheet='alarm';render();}
   else if(a==='alopen'){ALT=S.al||ALT;S.sheet='alarm';render();}
-  else if(a==='algo'){S.al=ALT;snap();setTimeout(function(){S.sheet=null;render();},1200);}
+  else if(a==='algo'){S.al=ALT;snap();setTimeout(alarmEnd,1200);}
   else if(a==='fbopen'){FB.at=d.v==='bible'?BOOKS[S.bk][0]+' '+(S.chp+1)+'장'+(S.sel.length?' '+fmtV(gAll(S.bk,S.chp,S.sel))+'절':''):'';if(FB.at){FB.k=1;}S.sheet='fb';render();}
   else if(a==='fbk'){FB.k=+d.v;render();}
   else if(a==='fbsend'){
@@ -2617,6 +2629,7 @@ function act(a,d){
   else if(a==='bkdo'){if(IMP){var mr=bkMerge(IMP);IMP=null;S.sheet=null;render();toast(mr[0]||mr[1]||mr[2]?'묵상 카드 '+mr[0]+'장, 묵상한 날 '+mr[1]+'일, 북마크·메모 '+mr[2]+'개를 더했어요':'이미 모두 있는 기록이에요');}}
   else if(a==='morecards'){cardN+=20;render();}
   else if(a==='viewcard'){S.sheet='card:'+d.v;render();}
+  else if(a==='closeSheet'&&S.sheet==='alarm'){alarmEnd();}
   else if(a==='closeSheet'){if(S.sheet==='intro'){S.seen=GUIDE;}S.sheet=null;render();}
   else if(a==='gnext'){var gf=root.querySelector('.gfeed');if(gf){var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;gf.scrollTo({top:gf.clientHeight*(+d.v),behavior:rm?'auto':'smooth'});}}
   else if(a==='intro'){S.sheet='intro';render();}
@@ -2743,7 +2756,7 @@ window.addEventListener('resize',refit);if(document.fonts&&document.fonts.addEve
 document.addEventListener('visibilitychange',function(){if(!document.hidden){checkDay();}});
 window.addEventListener('pageshow',function(){checkDay();});window.addEventListener('focus',function(){checkDay();});
 setInterval(function(){checkDay(true);},60000);
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&e.target&&e.target.id==='sq'){e.target.blur();}if(e.key==='Escape'&&S.sheet){if(S.sheet==='intro'){S.seen=GUIDE;}S.sheet=null;render();}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&e.target&&e.target.id==='sq'){e.target.blur();}if(e.key==='Escape'&&S.sheet==='alarm'){alarmEnd();}else if(e.key==='Escape'&&S.sheet){if(S.sheet==='intro'){S.seen=GUIDE;}S.sheet=null;render();}});
 
 function loadSaved(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):{};}catch(e){return {};}}
 function start(d){
