@@ -52,11 +52,13 @@ function goodEndpoint(s) {
 
 const site = (req) => process.env.VERCEL_PROJECT_PRODUCTION_URL || (req && req.headers.host) || '';
 // 내용 없는 신호만 보내고, 글은 폰 안의 앱이 직접 보여 준다
+// Topic 머리글은 넣지 않는다: 애플은 'daily'처럼 길이가 맞지 않는 값을 400 BadWebPushTopic으로 거절한다
 async function send(endpoint, k, host) {
   const head = b64(JSON.stringify({ typ: 'JWT', alg: 'ES256' }));
   const body = b64(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://' + host }));
   const sig = crypto.sign('sha256', Buffer.from(head + '.' + body), { key: crypto.createPrivateKey({ key: k.jwk, format: 'jwk' }), dsaEncoding: 'ieee-p1363' });
-  const r = await fetch(endpoint, { method: 'POST', headers: { TTL: '10800', Urgency: 'high', Topic: 'daily', Authorization: 'vapid t=' + head + '.' + body + '.' + b64(sig) + ', k=' + k.pub }, signal: AbortSignal.timeout(8000) });
+  const r = await fetch(endpoint, { method: 'POST', headers: { TTL: '10800', Urgency: 'high', Authorization: 'vapid t=' + head + '.' + body + '.' + b64(sig) + ', k=' + k.pub }, signal: AbortSignal.timeout(8000) });
+  if (!r.ok) console.error('push', new URL(endpoint).hostname, r.status, (await r.text().catch(() => '')).slice(0, 120));
   return r.status;
 }
 
