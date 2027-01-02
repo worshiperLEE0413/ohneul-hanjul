@@ -1,6 +1,6 @@
 // 한 줄 큐티 오프라인 저장 파일: 한 번 열어 두면 인터넷 없이도 열려요.
 // 앱을 업데이트할 때는 아래 VERSION 숫자를 올려 주세요.
-const VERSION = 'ohneul-v44';
+const VERSION = 'ohneul-v46';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
