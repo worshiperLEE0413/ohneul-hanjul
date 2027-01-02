@@ -380,7 +380,7 @@ textarea.res-in{min-height:64px;padding:11px 14px;line-height:1.5;resize:none;ma
 .sheet .chips+.sr-only+.memo-ta{margin-top:12px}
 .al-l{display:block;margin:16px 0 8px;font-weight:600;font-size:calc(15px*var(--z,1))}
 .al-s{width:100%;min-height:54px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:calc(17px*var(--z,1))}
-.al-go{display:flex;align-items:center;justify-content:center;text-decoration:none}.al-h{line-height:1.7}
+.al-e{color:#A3341C;font-weight:600}.al-go{display:flex;align-items:center;justify-content:center;text-decoration:none}.al-h{line-height:1.7}
 .rv.none .t{color:var(--mute);font-family:var(--sans);font-size:.8em}
 .keep-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .keep-b .link-btn{justify-content:center;padding:0 8px}.keep-b .link-btn.o{background:none;color:var(--cobalt);border:1.5px solid var(--cobalt)}
@@ -506,7 +506,7 @@ textarea.res-in{min-height:64px;padding:11px 14px;line-height:1.5;resize:none;ma
 @container gf (max-height:700px){.g0 .gart{--gs:.7}.gart{--gs:.82}.gtxt h2{font-size:calc(28px*min(var(--z,1),1.12))}}
 @container gf (max-height:600px){.g0 .gart{--gs:.5}.g0 .gtxt h2{font-size:48px}.gart{--gs:.66}.gp{padding-top:56px}.gnext{margin-top:6px}.gtips{font-size:15px;gap:8px;margin-top:12px}.gp.g7 .inst{font-size:13px;margin-top:10px}.gtxt .gnew{font-size:14px}}
 @media(max-width:340px){.c0 .kick-row .kicker{font-size:12px}}
-.intro .inst{margin:10px 0 0;padding:12px 14px;border-radius:16px;background:var(--cobalt-soft);font-size:calc(14px*var(--z,1));line-height:1.55;word-break:keep-all}.intro .inst b{display:block;color:var(--cobalt)}
+.intro .inst,.sheet .inst{margin:10px 0 0;padding:12px 14px;border-radius:16px;background:var(--cobalt-soft);font-size:calc(14px*var(--z,1));line-height:1.55;word-break:keep-all}.intro .inst b,.sheet .inst b{display:block;color:var(--cobalt)}
 .keep .link-btn.quietb{padding:0;margin-top:2px;text-decoration:underline;text-underline-offset:4px}
 /* 새 버전 알림 */
 .upd{position:absolute;left:12px;right:12px;bottom:92px;z-index:19;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:18px;background:var(--ink);color:#fff;font-size:15px;line-height:1.4;word-break:keep-all}
@@ -1100,7 +1100,7 @@ var BOFF=[];(function(){var o=0;BOOKS.forEach(function(b){BOFF.push(o);o+=b[2];}
 var KRV=null;
 function krv(){if(!KRV){KRV=JSON.parse(document.getElementById('krv').textContent);}return KRV;}
 function fmtV(a){a=a.slice().sort(function(x,y){return x-y;});var out=[],i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]===a[j]+1){j++;}out.push(j>i?a[i]+'-'+a[j]:''+a[i]);i=j+1;}return out.join(',');}
-var S0=function(){return {tab:'today',idx:0,word:null,feel:null,hl:null,own:'',line:'',tpl:'day',dayOv:null,log:{},showName:true,name:'',bg:null,posted:false,sheet:null,read:{},rv:false,bv:0,pal:'',wk:0,home:null,plan:null,mode:'qt',rd:null,bk:49,chp:3,sel:[],pick:null,pickT:'nt',saved:[],seen:0,bm:{},vm:{},notes:{},cards:[],cref:null,fs:0,bkAt:'',al:'',pray:'',amen:'',
+var S0=function(){return {tab:'today',idx:0,word:null,feel:null,hl:null,own:'',line:'',tpl:'day',dayOv:null,log:{},showName:true,name:'',bg:null,posted:false,sheet:null,read:{},rv:false,bv:0,pal:'',wk:0,home:null,plan:null,mode:'qt',rd:null,bk:49,chp:3,sel:[],pick:null,pickT:'nt',saved:[],seen:0,bm:{},vm:{},notes:{},cards:[],cref:null,fs:0,bkAt:'',al:'',alp:0,alsync:'',pray:'',amen:'',
   leader:{note:'이번 주는 빌립보서 4장을 한 단락씩 함께 읽어요. 못 읽은 날은 괜찮아요. 오늘부터 이어 읽으면 돼요.',qObs:'눈에 띄는 단어를 하나 골라 보세요',qFeel:'이 말씀을 읽는 지금, 내 마음은?',qApply:'오늘 한 가지만 해 본다면?'}};};
 var S=S0();
 var root=document.getElementById('app');
@@ -2440,26 +2440,85 @@ function lookBack(){
 var IMP=null,BKF=null,BKB=null;
 function daysSince(k){var a=/^(\d+)-(\d+)-(\d+)$/.exec(k||'');return a?Math.round((CURD-new Date(+a[1],+a[2]-1,+a[3]))/86400000):-1;}
 // ---- 매일 알림: 폰 캘린더에 날마다 되풀이되는 일정을 넣는다(아이폰은 alarm 폴더의 캘린더 파일, 안드로이드는 구글 캘린더)
-var APPV='43',ALT='07:00',IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var APPV='44',ALT='07:00',IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function altLab(t){var a=t.split(':'),h=+a[0];return (h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(a[1]==='00'?'':' 30분');}
-function alarmUrl(t){
-  var k=t.replace(':','');
-  if(IOS){return 'webcal://'+location.host+location.pathname.replace(/[^\/]*$/,'')+'alarm/'+k+'.ics';}
-  var d=addDays(CURD,1),y=ymd(d).replace(/-/g,''),e=t.slice(3)==='00'?k.slice(0,2)+'10':k.slice(0,2)+'40';
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('한 줄 큐티')+'&details='+encodeURIComponent('오늘 말씀 앞에 5분, 한 줄이면 충분해요. 홈 화면의 한 줄 큐티를 열어 주세요.')+'&dates='+y+'T'+k+'00/'+y+'T'+e+'00&recur='+encodeURIComponent('RRULE:FREQ=DAILY');
+// ── 매일 알림: 앱이 직접 보낸다(아이폰 16.4 이상 + 홈 화면 설치, 안드로이드 크롬·삼성 인터넷) ──
+var PU={st:'',key:'',busy:false,done:0,err:''};
+function alOn(){return !!(S.alp&&S.al);}
+function standApp(){return !!(navigator.standalone||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches));}
+function pushCan(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+// 지금 이 폰에서 알림을 켤 수 있는지: '' 이면 가능
+function pushWhy(){
+  if(!PWA){return 'preview';}
+  if(IOS&&!standApp()){return 'install';}
+  if(!pushCan()){return 'nosup';}
+  if(Notification.permission==='denied'){return 'denied';}
+  return PU.st==='off'||PU.st==='net'?PU.st:'';
 }
+function late(p,ms){return Promise.race([p,new Promise(function(a,b){setTimeout(function(){b(new Error('late'));},ms);})]);}
+function api(m,b){return late(fetch('api/push',{method:m,cache:'no-store',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(r.status===503||r.status===404?'off':'net');throw e;}return j;});}),15000);}
+function pushReady(){return api('GET').then(function(j){if(!j.ready||!j.key){throw new Error('off');}PU.key=j.key;PU.st='ok';return j;}).catch(function(e){PU.st=e.message==='off'||e instanceof SyntaxError?'off':'net';throw e;});}
+function keyBytes(k){var s=atob((k+'===').slice(0,k.length+(4-k.length%4)%4).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++){a[i]=s.charCodeAt(i);}return a;}
+function pushSub(){return late(navigator.serviceWorker.ready,10000).then(function(r){return r.pushManager.getSubscription().then(function(s){
+  var k=s&&s.options&&s.options.applicationServerKey,now=keyBytes(PU.key),same=!k||(k.byteLength===now.length&&new Uint8Array(k).every(function(v,i){return v===now[i];}));
+  if(s&&same){return s;}
+  return (s?s.unsubscribe():Promise.resolve()).then(function(){return late(r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:now}),20000);});
+});});}
+function pushSend(s,test){return api('POST',{endpoint:s.endpoint,at:S.al||ALT,off:new Date().getTimezoneOffset(),test:!!test});}
+function pushOn(at){
+  if(PU.busy){return;}PU.busy=true;PU.err='';
+  // 허락 창은 누른 그 순간에 띄워야 아이폰에서 나온다
+  var ask=Notification.permission==='granted'?Promise.resolve('granted'):new Promise(function(a){var p=Notification.requestPermission(a);if(p&&p.then){p.then(a);}});
+  render();
+  ask.then(function(p){if(p!=='granted'){throw new Error(p==='denied'?'denied':'later');}return PU.key?null:pushReady();}).then(pushSub).then(function(s){
+    S.al=at;return pushSend(s,true);
+  }).then(function(j){S.alp=1;S.alsync=CURK;PU.done=j.test>=200&&j.test<300?1:2;PU.busy=false;render();}).catch(function(e){
+    PU.busy=false;if(!S.alp){S.al='';}PU.err=e.message==='later'?'알림을 허용해야 보내 드릴 수 있어요. 한 번 더 눌러 주세요.':e.message==='denied'||e.message==='off'?'':'연결이 잠깐 끊겼어요. 인터넷을 확인하고 다시 눌러 주세요.';
+    if(e.message==='off'){PU.st='off';}render();
+  });
+}
+function pushOff(){
+  if(PU.busy){return;}PU.busy=true;render();
+  var end=function(){S.alp=0;S.al='';PU.busy=false;PU.done=0;S.sheet=null;render();toast('매일 알림을 껐어요');};
+  late(navigator.serviceWorker.ready,8000).then(function(r){return r.pushManager.getSubscription();}).then(function(s){if(!s){return;}
+    return api('DELETE',{endpoint:s.endpoint}).catch(function(){}).then(function(){return s.unsubscribe();});}).then(end,end);
+}
+// 앱을 열 때 하루 한 번, 기기 주소가 바뀌었으면 새 주소로 고쳐 둔다
+function pushSync(){
+  if(!PWA||!S.alp||!pushCan()){return;}
+  if(Notification.permission!=='granted'){S.alp=0;snap();return;}
+  navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription();}).then(function(s){
+    if(s&&S.alsync===CURK){return;}
+    return pushReady().then(pushSub).then(function(n){return pushSend(n,false);}).then(function(){S.alsync=CURK;snap();});
+  }).catch(function(){});
+}
+function otherWay(){return '<p class="note-s al-h">'+(IOS?'<b>그동안은</b> 아이폰의 <b>미리 알림</b> 앱에서 ‘한 줄 큐티’를 적고, 시간과 <b>매일 반복</b>을 켜 두세요.':'<b>그동안은</b> 폰의 <b>시계</b> 앱에서 알람을 <b>매일</b>로 만들고, 이름을 ‘한 줄 큐티’로 적어 두세요.')+'</p>';}
 function alarmSheet(){
-  var o='';for(var h=5;h<24;h++){['00','30'].forEach(function(m){var t=(h<10?'0':'')+h+':'+m;o+='<option value="'+t+'"'+(t===ALT?' selected':'')+'>'+altLab(t)+'</option>';});}
-  return '<h2>매일 알림 받기</h2><p class="note-s" style="margin:0">고른 시간에 날마다 알려 주도록 폰 캘린더에 넣어요.</p><label class="al-l" for="altime">몇 시가 좋을까요?</label><select id="altime" class="al-s">'+o+'</select>'+
-    (PWA?'<a class="btn al-go" id="algo" href="'+esc(alarmUrl(ALT))+'"'+(IOS?'':' target="_blank" rel="noopener"')+' data-a="algo" data-k="algo">캘린더에 넣기</a>':'<p class="note-s">여기는 미리보기라서, 폰에 설치한 앱에서 쓸 수 있어요.</p>')+
-    '<p class="note-s al-h">'+(IOS?'<b>1.</b> 캘린더가 열리면 <b>구독</b>을 눌러 주세요.<br><b>2.</b> ‘알림 제거’가 보이면 꺼 두세요.<br>그만 받고 싶으면 캘린더 앱 아래 ‘캘린더’에서 ‘한 줄 큐티’를 지우면 돼요.':'<b>1.</b> 캘린더가 열리면 <b>저장</b>을 눌러 주세요.<br><b>2.</b> 저장하기 전에 알림이 ‘정각’인지 봐 주세요.<br>그만 받고 싶으면 캘린더에서 ‘한 줄 큐티’를 지우면 돼요.')+'</p><button class="btn quiet" data-a="closeSheet" data-k="close">닫기</button>';
+  var end='<button class="btn quiet" data-a="closeSheet" data-k="close">닫기</button>',w=pushWhy(),h='<h2>매일 알림</h2>';
+  if(PU.done&&alOn()){
+    return '<h2>'+altLab(S.al)+'에 알려 드릴게요</h2><p class="note-s" style="margin:0">'+(PU.done===1?'방금 <b>시험 알림</b>을 하나 보냈어요. 화면 위에 떴나요?':'알림은 켜졌는데 시험 알림을 보내지 못했어요. 아래에서 다시 보내 보세요.')+'</p>'+
+      '<p class="note-s al-h"><b>안 떴다면</b> 화면 맨 위를 아래로 쓸어 알림 목록을 먼저 봐 주세요. 거기에도 없으면 '+(IOS?'아이폰 <b>설정 → 알림 → 한 줄 큐티</b>에서 알림 허용을 켜고, 집중 모드를 꺼 주세요.':'폰 <b>설정 → 애플리케이션 → 한 줄 큐티</b>(없으면 크롬)에서 알림을 켜고, 방해 금지를 꺼 주세요.')+'</p>'+
+      '<button class="btn" data-a="closeSheet" data-k="close">잘 떴어요</button><button class="btn quiet" data-a="pushtest" data-k="pushtest"'+(PU.busy?' disabled':'')+'>'+(PU.busy?'보내는 중…':'시험 알림 다시 보내기')+'</button>';
+  }
+  if(w==='preview'){return h+'<p class="note-s" style="margin:0">여기는 미리보기라서, 폰에 설치한 앱에서 켤 수 있어요.</p>'+end;}
+  if(w==='install'){return h+'<p class="note-s" style="margin:0">아이폰은 홈 화면에 추가한 앱에서만 알림을 받을 수 있어요.</p>'+(installHtml()||'')+end;}
+  if(w==='nosup'){return h+'<p class="note-s" style="margin:0">'+(IOS?'이 아이폰에서는 아직 알림을 받을 수 없어요. <b>설정 → 일반 → 소프트웨어 업데이트</b>에서 iOS 16.4 이상으로 올리면 켤 수 있어요.':'지금 연 화면에서는 알림을 받을 수 없어요. <b>크롬</b>에서 열어 앱으로 설치해 주세요.')+'</p>'+otherWay()+end;}
+  if(w==='denied'){return h+'<p class="note-s" style="margin:0">이 폰에서 한 줄 큐티 알림이 꺼져 있어요. 아래에서 켠 다음 앱을 다시 열어 주세요.</p><p class="note-s al-h">'+(IOS?'아이폰 <b>설정 → 알림 → 한 줄 큐티 → 알림 허용</b>':'폰 <b>설정 → 애플리케이션 → 한 줄 큐티</b>(없으면 크롬) <b>→ 알림</b>')+'</p>'+end;}
+  if(w==='off'){return h+'<p class="note-s" style="margin:0">알림을 준비하고 있어요. 준비가 끝나면 여기서 바로 켤 수 있어요.</p>'+otherWay()+end;}
+  if(w==='net'){return h+'<p class="note-s" style="margin:0">지금 인터넷에 연결되지 않았어요. 연결한 뒤 다시 눌러 주세요.</p><button class="btn" data-a="alopen" data-k="alre">다시 해 보기</button>'+end;}
+  var o='';for(var i=5;i<24;i++){['00','30'].forEach(function(m){var t=(i<10?'0':'')+i+':'+m;o+='<option value="'+t+'"'+(t===ALT?' selected':'')+'>'+altLab(t)+'</option>';});}
+  return h+'<p class="note-s" style="margin:0">고른 시간에 한 줄 큐티가 날마다 알려 드려요. 알림을 누르면 앱이 열려요.</p><label class="al-l" for="altime">몇 시가 좋을까요?</label><select id="altime" class="al-s"'+(PU.busy?' disabled':'')+'>'+o+'</select>'+
+    '<button class="btn" data-a="pushon" data-k="pushon"'+(PU.busy?' disabled':'')+'>'+ (PU.busy?'켜는 중…':alOn()?'이 시간으로 바꾸기':'알림 받기')+'</button>'+(PU.err?'<p class="note-s al-e" role="alert">'+PU.err+'</p>':'')+
+    (alOn()?'<button class="btn quiet" data-a="pushoff" data-k="pushoff">알림 끄기</button>':'<p class="note-s al-h">누르면 폰이 알림을 보내도 되는지 물어봐요. <b>허용</b>을 눌러 주세요.</p>')+(S.al&&!S.alp?'<p class="note-s">전에 캘린더에 넣은 ‘한 줄 큐티’가 있다면 지워 주세요. 두 번 울릴 수 있어요.</p>':'')+end;
 }
 function alarmHtml(){
-  return '<section class="keep"><h2><i class="ti ti-bell" aria-hidden="true"></i>매일 알림</h2><p class="note-s" style="margin:0">'+(S.al?'<b>'+altLab(S.al)+'</b>로 골랐어요. 시간을 바꾸려면 캘린더에 넣어 둔 것을 먼저 지워 주세요.':'깜빡 잊는 날이 없도록, 좋아하는 시간에 알려 드려요.')+'</p><div class="keep-1"><button class="link-btn'+(S.al?' o':'')+'" data-a="alopen" data-k="alopen">'+(S.al?'시간 바꾸기':'알림 시간 고르기')+'</button></div></section>';
+  return '<section class="keep"><h2><i class="ti ti-bell" aria-hidden="true"></i>매일 알림</h2><p class="note-s" style="margin:0">'+(alOn()?'날마다 <b>'+altLab(S.al)+'</b>에 알려 드리고 있어요.':'깜빡 잊는 날이 없도록, 좋아하는 시간에 알려 드려요.')+'</p><div class="keep-1"><button class="link-btn'+(alOn()?' o':'')+'" data-a="alopen" data-k="alopen">'+(alOn()?'시간 바꾸기 · 끄기':'알림 시간 고르기')+'</button></div></section>';
 }
 // 사용 안내에서 열었으면 안내의 다음 장으로 돌아간다
-function alarmEnd(){if(S.sheet!=='alarm'){return;}var g=ALBACK;ALBACK=false;S.sheet=g?'intro':null;render();if(g){var f=root.querySelector('.gfeed');if(f){f.style.scrollBehavior='auto';f.scrollTop=f.clientHeight*(GP-1);guidePage(f);}}}
-function alarmTip(){return PWA&&!S.al&&recInfo().total>0?'<button class="remind" data-a="alopen" data-k="altip">내일도 잊지 않게 <b>매일 알림 받기</b></button>':'';}
+function alarmOpen(){ALT=S.al||ALT;PU.done=0;PU.err='';if(PU.st==='net'){PU.st='';}S.sheet='alarm';render();
+  if(PWA&&!PU.key&&!/preview|install|nosup|denied/.test(pushWhy())){pushReady().catch(function(){}).then(function(){if(S.sheet==='alarm'&&!PU.busy&&PU.st!=='ok'){render();}});}}
+function alarmEnd(){if(S.sheet!=='alarm'){return;}PU.done=0;var g=ALBACK;ALBACK=false;S.sheet=g?'intro':null;render();if(g){var f=root.querySelector('.gfeed');if(f){f.style.scrollBehavior='auto';f.scrollTop=f.clientHeight*(GP-1);guidePage(f);}}}
+function alarmTip(){return PWA&&!alOn()&&recInfo().total>0?'<button class="remind" data-a="alopen" data-k="altip">내일도 잊지 않게 <b>매일 알림 받기</b></button>':'';}
 // ---- 의견 보내기: 적은 글을 공유 창(카카오톡 등)이나 복사로 전한다. 서버로 보내지 않는다
 var FB={k:0,x:'',at:''},FBK=['불편해요','오류 같아요','좋았어요','이런 게 있으면'];
 function fbText(){
@@ -2596,7 +2655,7 @@ function guideHtml(){
     pg(3,cd(5)+cd(6)+cd(2),'그 한 줄이<br>말씀카드가 돼요','카드 탭에 날마다 모이고, 친구에게 보낼 수도 있어요.')+
     pg(4,'<div class="gver"><p>'+esc(v.slice(0,cut).join(' '))+' <mark>'+esc(v.slice(cut).join(' '))+'</mark></p><small>시편 119:105</small></div><div class="gmemo">내 길을 다 몰라도 괜찮다</div>','마음에 닿은 절에<br>형광펜을 그어요','성경 탭에서 절을 누르면 메모도 남기고, 어려운 단어의 뜻도 볼 수 있어요.')+
     pg(5,'<div class="groad"><svg viewBox="0 0 280 210"><rect width="280" height="210" rx="24" fill="#3B3F78"/><rect y="140" width="280" height="70" fill="#D98A86" opacity=".35"/><path d="M0 172h280v14q0 24-24 24H24q-24 0-24-24z" fill="#A88E85"/><g transform="translate(60 180)">'+lampArt(true,'',true)+'</g><g transform="translate(232 180)">'+lampArt(false,'now2',true)+'</g></svg><div class="gwalk">'+palSvg(palK())+'</div></div>','말씀을 읽는 만큼<br>길이 밝아져요','통독 한 장에 제가 한 걸음씩 걸어요. 20%마다 가로등이 켜지고, 밀려도 기다릴게요.')+
-    pg(6,'<div class="gclock">7:00</div><div class="gnoti"><b>한 줄 큐티</b><small>지금</small><p>오늘 말씀 앞에 5분, 한 줄이면 충분해요.</p></div>','잊지 않게<br>매일 알려 드려요',S.al?altLab(S.al)+'로 골라 두었어요. 더보기 탭에서 바꿀 수 있어요.':'좋아하는 시간을 고르면 폰 캘린더가 날마다 알려 줘요. 더보기 탭에서도 고를 수 있어요.',S.al?'':'<button class="galm" data-a="alguide" data-k="alguide">알림 시간 고르기</button>')+
+    pg(6,'<div class="gclock">7:00</div><div class="gnoti"><b>한 줄 큐티</b><small>지금</small><p>오늘 말씀 앞에 5분, 한 줄이면 충분해요.</p></div>','잊지 않게<br>매일 알려 드려요',alOn()?altLab(S.al)+'에 알려 드리고 있어요. 더보기 탭에서 바꿀 수 있어요.':'좋아하는 시간을 고르면 날마다 알려 드려요. 더보기 탭에서도 고를 수 있어요.',alOn()?'':'<button class="galm" data-a="alguide" data-k="alguide">알림 시간 고르기</button>')+
     pg(7,'<div class="gbig">'+palSvg(palK())+'</div>','마지막으로<br>이것만 기억해요','','<ul class="gtips"><li><b>?</b>사용 방법 다시 보기</li><li><b>가</b>글자 크기 바꾸기</li><li><b><i class="ti ti-download"></i></b>기록은 이 폰에만 있어요. 더보기 탭에서 가끔 백업해 주세요</li></ul>'+installHtml())+
   '</div></div>';
 }
@@ -2827,7 +2886,7 @@ function act(a,d){
   else if(a==='share'){S.sheet='share';render();}
   else if(a==='fsopen'){S.sheet='fs';render();}
   else if(a==='fsset'){var wi=S.idx;S.fs=+d.v;render();goCard(wi,false);}
-  else if(a==='alguide'){ALBACK=true;S.sheet='alarm';render();}
+  else if(a==='alguide'){ALBACK=true;alarmOpen();}
   else if(a==='hop'){
     var hp=root.querySelector('.road .pal'),hs=root.querySelector('.road .say span');if(!hp||root.querySelector('.road.go')){return;}
     hp.classList.remove('hop');void hp.getBoundingClientRect();hp.classList.add('hop');HOPN=(HOPN+1)%HOPS.length;hs.textContent=HOPS[HOPN];
@@ -2843,8 +2902,10 @@ root.querySelector('.gh h2').innerHTML=palHi();root.querySelector('.ghi').textCo
       clearTimeout(PALT);PALT=setTimeout(function(){var nx=root.querySelector('.gfeed');if(nx&&Math.round(nx.scrollTop/nx.clientHeight)===1){act('gnext',{v:2});}},650);
     }else{S.sheet=null;render();toast(palSay());}
   }
-  else if(a==='alopen'){ALT=S.al||ALT;S.sheet='alarm';render();}
-  else if(a==='algo'){S.al=ALT;snap();setTimeout(alarmEnd,1200);}
+  else if(a==='alopen'){alarmOpen();}
+  else if(a==='pushon'){pushOn(ALT);}
+  else if(a==='pushoff'){pushOff();}
+  else if(a==='pushtest'){if(PU.busy){return;}PU.busy=true;render();pushSub().then(function(x){return pushSend(x,true);}).then(function(j){PU.done=j.test>=200&&j.test<300?1:2;PU.busy=false;render();if(PU.done===1){toast('한 번 더 보냈어요');}}).catch(function(){PU.done=2;PU.busy=false;render();});}
   else if(a==='fbopen'){FB.at=d.v==='bible'?BOOKS[S.bk][0]+' '+(S.chp+1)+'장'+(S.sel.length?' '+fmtV(gAll(S.bk,S.chp,S.sel))+'절':''):'';if(FB.at){FB.k=1;}S.sheet='fb';render();}
   else if(a==='fbk'){FB.k=+d.v;render();}
   else if(a==='fbsend'){
@@ -2989,7 +3050,7 @@ root.addEventListener('input',function(e){
     snap();
   }else if(t.dataset&&t.dataset.f){S.leader[t.dataset.f]=t.value;snap();}
 });
-root.addEventListener('change',function(e){if(e.target.id==='altime'){ALT=e.target.value;var g=document.getElementById('algo');if(g){g.href=alarmUrl(ALT);}}});
+root.addEventListener('change',function(e){if(e.target.id==='altime'){ALT=e.target.value;}});
 root.addEventListener('scroll',function(e){
   var f=e.target;
   if(f&&f.classList&&f.classList.contains('feed')&&f.clientHeight){setPage(f);}
@@ -3020,7 +3081,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){if(na
   sw.addEventListener('controllerchange',function(){if(!had){had=true;return;}document.getElementById('upd').hidden=false;});
   document.getElementById('updgo').addEventListener('click',function(){snap();try{sessionStorage.setItem('ohneul-upd','1');}catch(e){}location.reload();});
   document.getElementById('updno').addEventListener('click',function(){document.getElementById('upd').hidden=true;});
-  sw.register('sw.js',{updateViaCache:'none'}).then(function(r){reg=r;}).catch(function(){});
+  sw.register('sw.js',{updateViaCache:'none'}).then(function(r){reg=r;setTimeout(pushSync,1500);}).catch(function(){});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&reg&&Date.now()-last>600000){last=Date.now();reg.update().catch(function(){});}});
   try{if(sessionStorage.getItem('ohneul-upd')){sessionStorage.removeItem('ohneul-upd');toast('새 버전으로 바뀌었어요');}}catch(e){}
 });}
